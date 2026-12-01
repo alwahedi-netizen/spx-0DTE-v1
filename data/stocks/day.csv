@@ -42,3 +42,4 @@ date,status,spy_close,spy_sma200,spy_sma10m,spy_regime,vix,breadth50,bars_source
 2026-11-25,OK,718.78,733.04,728.26,BELOW,31.69,45.0,schwab:107,
 2026-11-27,OK,716.70,733.16,728.26,BELOW,25.66,47.5,schwab:107,
 2026-11-30,OK,728.32,733.34,728.26,ABOVE,23.71,51.2,schwab:107,
+2026-12-01,OK,732.92,733.60,732.36,ABOVE,21.14,48.8,schwab:107,
