@@ -10,6 +10,8 @@ pilot measures real slippage trade by trade.
 
 Strategies are armed INDIVIDUALLY, each to its own account:
     MEIC  — afternoon iron condors (credit verticals per side)
+    MNG   — MEIC on negative-GEX days only
+    MIIS  — MEIC with a looser stop (1.5x the condor's credit)
     FLY   — 13:00 ATM iron fly (credit verticals per side, group-managed
             on paper; the mirror just follows each side's exit)
     FLYR  — reload flies after a fly TP
@@ -67,6 +69,14 @@ STRATS = {
     # negative-GEX days MNG and MEIC open the SAME spreads, so arming both
     # live on one account doubles size on those days.
     "MNG":  {"entry_last": "15:00", "cap": 12, "daily_stop": -1000.0},
+    # MIIS (MEIC 2.0: the same condor ladder with a looser stop, 1.5x the
+    # condor's credit instead of 1.0x) wired by owner 2026-12-02 ("wire
+    # MIIS, i can arm when i want"). Same rails as MEIC; the paper engine
+    # applies the looser stop and this module mirrors its exits. MIIS opens
+    # the SAME strikes as MEIC at the same times: arming both on one account
+    # doubles size. Disarmed by default like every strategy; a dry run
+    # (tick "dry" when arming) rehearses it without real orders.
+    "MIIS": {"entry_last": "15:00", "cap": 12, "daily_stop": -1000.0},
 }
 GLOBAL_DAILY_STOP = -2000.0   # realized $ across ALL live strategies
 
@@ -96,7 +106,7 @@ ORDER_WAIT_S = 240       # per rung on the ladder
 # long: enabled strategies skip it, others send it as before.
 # ROLLOUT: rehearsed on MNG's dry run from 2026-11-13; owner enabled real-money
 # MEIC 2026-11-17 ("enable overlap fix MEIC").
-OVERLAP_SHIFT = {"MNG", "MEIC"}
+OVERLAP_SHIFT = {"MNG", "MEIC", "MIIS"}   # MIIS: same ladder as MEIC (2026-12-02)
 SHIFT_STEP = 5.0
 SHIFT_MAX = 2
 
@@ -116,7 +126,7 @@ SHIFT_MAX = 2
 #      STOP_WAIT_S from fresh quotes, up to STOP_REPRICES times.
 # ROLLOUT for (b): MNG dry run 2026-11-17; owner enabled real-money MEIC the
 # same day ("enable fast stops MEIC"), ahead of the planned Friday review.
-STOP_FAST = {"MNG", "MEIC"}
+STOP_FAST = {"MNG", "MEIC", "MIIS"}   # MIIS: same ladder as MEIC (2026-12-02)
 STOP_WAIT_S = 30
 STOP_REPRICES = 8
 CANCEL_WAIT_S = 60       # re-send a cancel Schwab hasn't confirmed yet

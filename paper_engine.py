@@ -171,8 +171,9 @@ DEFAULTS = {
     # Five paper variations of MEIC, each changing ONE thing so its record
     # A/B's cleanly against MEIC on the same days. Codes use "II" (= 2.0)
     # because journal ids are parsed with [A-Z]+ (a digit would cut the
-    # code short). PAPER ONLY: live_meic.STRATS does not list them, so
-    # they can never be armed without a code change and the owner's go.
+    # code short). PAPER ONLY except MIIS: live_meic.STRATS lists only MIIS
+    # (owner 2026-12-02 "wire MIIS, i can arm when i want"), so the other
+    # four can never be armed without a code change and the owner's go.
     # Each lane has its OWN risk budget (own_budget): it never draws on the
     # shared day budget, so paper MEIC — which live MEIC mirrors — is never
     # starved of a slot by an experiment (see open_stop_risk).

@@ -430,6 +430,10 @@ def test_mng_pbw():
     import live_meic as lm
     assert "MNG" in lm.STRATS and lm.STRATS["MNG"] == lm.STRATS["MEIC"]
     ok("PBW retired in the live config too; MNG armable with MEIC's rails (owner 2026-11-07)")
+    assert "MIIS" in lm.STRATS and lm.STRATS["MIIS"] == lm.STRATS["MEIC"]
+    assert not {"MIIE", "MIIF", "MIIW", "MIIL"} & set(lm.STRATS)
+    assert lm.strat_of("2026-12-01-MIIS-12:00-PUT") == "MIIS"
+    ok("MIIS armable with MEIC's rails (owner 2026-12-02); the other MEIC 2.0 lanes stay paper-only")
 
     assert pe.mng_day_ok("negative") is True
     assert pe.mng_day_ok("positive") is False
@@ -606,7 +610,7 @@ def test_meic2():
     assert cfg["miiw"]["wing_width"] == 50 and cfg["miiw"]["side_credit"] == meic["side_credit"]
     assert cfg["miil"]["same_side_lockout"] is True and "same_side_lockout" not in meic
     import live_meic as lm
-    assert not set(fam) & set(lm.STRATS)          # paper only: cannot be armed
+    assert set(fam) & set(lm.STRATS) == {"MIIS"}  # only MIIS armable (owner 2026-12-02)
     import re
     for s in fam:                                 # live's id parser reads the code whole
         assert re.match(r"\d{4}-\d{2}-\d{2}-([A-Z]+)", f"2026-11-12-{s}-12:00-PUT").group(1) == s
@@ -688,7 +692,7 @@ def test_overlap_fix():
     crowd = held + [{"side": "PUT", "status": "OPEN", "short_strike": "7595", "long_strike": "7565"},
                     {"side": "PUT", "status": "OPEN", "short_strike": "7590", "long_strike": "7560"}]
     assert lm.overlap_fix("PUT", 7630, 7600, crowd)[2] == "no-free-strike"
-    assert lm.OVERLAP_SHIFT == {"MNG", "MEIC"}  # owner 2026-11-17 "enable overlap fix MEIC"
+    assert lm.OVERLAP_SHIFT == {"MNG", "MEIC", "MIIS"}  # owner 2026-11-17 "enable overlap fix MEIC"
     ok("collisions move the long 5 pts further out; closed rows ignored; unfixable flagged")
 
     class Br:
@@ -797,7 +801,7 @@ def test_stop_exits():
         ok("real rejections keep the 3-strike rule")
 
         # MNG (fast set): first stop order priced from the market, never below theo
-        assert lm.STOP_FAST == {"MNG", "MEIC"}    # owner 2026-11-17 "enable fast stops MEIC"
+        assert lm.STOP_FAST == {"MNG", "MEIC", "MIIS"}    # owner 2026-11-17 "enable fast stops MEIC"
         bm, rm = Br(value=8.0), row("2026-11-16-MEIC-12:30-PUT")
         clock["t"] = T0; lm._close_side(bm, rm, "STOPPED", 3.70)
         assert rm["close_limit"] == "9.20"         # Monday's case: market-priced at once
