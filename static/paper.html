@@ -1,6 +1,76 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script>
+/* idle-pause v1 — pause auto-refresh when nobody is looking (owner 2026-12-03,
+   "yes pause refresh"). The Cloudflare containers bill memory while they run,
+   and a page that polls every few seconds keeps them awake all night, even in
+   a background tab. Every setInterval timer on the page skips its tick while
+   the tab is hidden, or — outside US market hours (weekdays 09:00-16:30 New
+   York) — after 10 minutes without a click, key, scroll, touch or mouse move.
+   A bar says so; on return every paused timer runs once at once, then resumes.
+   Same code inlined in spx-0dte-v1's lab pages (marker "idle-pause v1"). */
+(function () {
+  if (window.__idlePause) return;
+  window.__idlePause = true;
+  var IDLE_MS = window.IDLE_PAUSE_MS || 10 * 60 * 1000;
+  var last = Date.now(), paused = false, pending = new Map(), bar = null;
+  var nativeSet = window.setInterval.bind(window), nativeClear = window.clearInterval.bind(window);
+  var fmt = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hourCycle: "h23",
+    weekday: "short", hour: "2-digit", minute: "2-digit" });
+  function marketHours() {
+    if (window.IDLE_PAUSE_ALWAYS) return false;
+    var p = {};
+    fmt.formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+    if (p.weekday === "Sat" || p.weekday === "Sun") return false;
+    var hm = p.hour + ":" + p.minute;
+    return hm >= "09:00" && hm < "16:30";
+  }
+  function idle() { return !marketHours() && Date.now() - last > IDLE_MS; }
+  function showBar(on) {
+    if (on && !bar && document.body) {
+      bar = document.createElement("div");
+      bar.textContent = "Auto-refresh paused while you were away — tap anywhere to refresh";
+      bar.setAttribute("style", "position:fixed;left:0;right:0;bottom:0;z-index:2147483647;" +
+        "padding:10px 14px;background:#0f2742;color:#fff;font:14px/1.3 -apple-system,Segoe UI," +
+        "Roboto,sans-serif;text-align:center;cursor:pointer");
+      bar.addEventListener("click", wake);
+      document.body.appendChild(bar);
+    } else if (!on && bar) { bar.remove(); bar = null; }
+  }
+  function wake() {
+    last = Date.now();
+    if (!paused || document.hidden) return;
+    paused = false;
+    showBar(false);
+    var run = Array.from(pending.values());
+    pending.clear();
+    run.forEach(function (f) { try { f(); } catch (e) { console.error(e); } });
+  }
+  window.setInterval = function (fn, ms) {
+    if (typeof fn !== "function") return nativeSet.apply(window, arguments);
+    var args = Array.prototype.slice.call(arguments, 2), id;
+    var run = function () { return fn.apply(window, args); };
+    id = nativeSet(function () {
+      if (document.hidden || idle()) {
+        if (!paused) { paused = true; if (!document.hidden) showBar(true); }
+        pending.set(id, run);
+        return;
+      }
+      run();
+    }, ms);
+    return id;
+  };
+  window.clearInterval = function (id) { pending.delete(id); return nativeClear(id); };
+  ["click", "keydown", "scroll", "touchstart", "mousemove", "wheel"].forEach(function (ev) {
+    window.addEventListener(ev, wake, { passive: true, capture: true });
+  });
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) wake(); else if (paused) showBar(false);
+  });
+  window.__idlePauseState = function () { return { paused: paused, pending: pending.size }; };
+})();
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SPX Paper Trader</title>
