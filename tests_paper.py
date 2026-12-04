@@ -990,12 +990,59 @@ def test_store():
     ok("report runs offline on the journal CSVs")
 
 
+def test_half_day_and_mng_retry():
+    """Owner 2026-12-04: "yes half-day calendar", "yes MNG retry"."""
+    import stocks_engine as se
+    st.DATA_DIR = Path(tempfile.mkdtemp(prefix="paper_hd_"))
+    assert pe.EARLY_CLOSE == set(se.EARLY_CLOSE)
+    ok("half-day list matches the stocks engine's")
+    cfg = pe.load_config()
+    hd, normal = "2026-12-24", "2026-12-23"
+    assert pe.close_times(hd) == ("13:00", "13:05") and pe.close_times(normal) == (pe.SETTLE_TIME, pe.CONTAIN_TIME)
+    ok("half day settles at the 13:00 close, normal days at 16:00")
+    late = pe.half_day_late_slots(cfg, hd)
+    assert late and all(slot >= "12:30" for _, slot in late)
+    assert not pe.half_day_late_slots(cfg, normal)
+    if cfg.get("meic", {}).get("enabled"):
+        meic = [x for s, x in late if s == "MEIC"]
+        assert meic == [x for x in cfg["meic"]["slots"] if x >= "12:30"] and "12:00" not in meic
+    ok(f"half day: {len(late)} entries at/after 12:30 are skipped, earlier ones kept")
+    row = {"date": hd, "gex_sign": "negative"}
+    for strat, slot in late:
+        pe._skip_row(cfg, row, strat, slot, "CALENDAR")
+    assert not pe.half_day_late_slots(cfg, hd)
+    ok("half-day skips are logged once (idempotent on restart)")
+    assert pe.reload_until({"reload_until": "14:45"}, hd) == "12:30"
+    assert pe.reload_until({"reload_until": "14:45"}, normal) == "14:45"
+    ok("FLYR reloads stop at 12:30 on half days")
+
+    d = "2026-12-22"
+    st.append("day", {"date": d, "status": "OK", "gex_sign": "unknown", "notes": "gex: platform down"})
+    day = dict(st.rows_for_date("day", d)[0])
+    assert pe.mng_regime_retry(day, d, read=lambda: "unknown") == "unknown"
+    assert st.rows_for_date("day", d)[0]["gex_sign"] == "unknown"
+    assert pe.mng_regime_retry(day, d, read=lambda: "negative") == "negative"
+    saved = st.rows_for_date("day", d)[0]
+    assert saved["gex_sign"] == "negative" and "gex re-read" in saved["notes"] and "platform down" in saved["notes"]
+    assert pe.mng_day_ok(day["gex_sign"])
+    ok("MNG: unknown morning regime is re-read; the first known answer is saved")
+    calls = []
+    assert pe.mng_regime_retry(day, d, read=lambda: calls.append(1) or "positive") == "negative" and not calls
+    ok("MNG: once known, the day's regime is never re-read")
+    try:
+        st.update_day(d, {"vix": "99"})
+        raise AssertionError("vix must stay append-only")
+    except ValueError:
+        pass
+    ok("day rows: only gex_sign and notes can change")
+
+
 if __name__ == "__main__":
     for t in (test_ema_state, test_strike_walk, test_band, test_containment,
               test_risk_and_stops, test_sim_execution, test_meic_orb, test_fly_late,
               test_flyr, test_live_meic, test_mng_pbw, test_settle_fallback, test_config_file,
               test_new_systems, test_meic2, test_overlap_fix, test_stop_exits, test_fee_fix,
-              test_env_fallback, test_store):
+              test_env_fallback, test_store, test_half_day_and_mng_retry):
         t()
     print(f"\nALL {PASS} CHECKS PASSED")
     sys.exit(0)

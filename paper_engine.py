@@ -53,6 +53,13 @@ STRIKE_STEP = 5.0
 
 # FOMC decision days — auto-added to skip_dates. FOMC-minutes and CPI dates
 # go in paper_config.yaml's skip_dates by hand (no reliable free source).
+# NYSE 13:00 early closes — mirror of stocks_engine.EARLY_CLOSE (tests check
+# they match). Owner 2026-12-04 "yes half-day calendar": on these days no new
+# entries at/after 12:30, and everything settles at the 13:00 close.
+EARLY_CLOSE = {"2026-11-27", "2026-12-24", "2027-11-26"}
+HALF_DAY_LAST_ENTRY = "12:30"
+HALF_DAY_SETTLE, HALF_DAY_CONTAIN = "13:00", "13:05"
+
 FOMC_2026 = {"2026-01-28", "2026-03-18", "2026-04-29", "2026-06-17",
              "2026-07-29", "2026-09-16", "2026-10-28", "2026-12-09"}
 
@@ -612,6 +619,77 @@ def pbw_pending(d: str) -> bool:
     return not st.signals_for(d, "PBW")
 
 
+def is_half_day(ds: str) -> bool:
+    return ds in EARLY_CLOSE
+
+
+def close_times(ds: str) -> tuple:
+    """(settle, containment) times — 13:00/13:05 on half days."""
+    return (HALF_DAY_SETTLE, HALF_DAY_CONTAIN) if is_half_day(ds) else (SETTLE_TIME, CONTAIN_TIME)
+
+
+def half_day_late_slots(cfg: dict, ds: str) -> list:
+    """(strategy, slot) entries at/after 12:30 on a half day that have no
+    signal row yet — the engine logs them SKIP/CALENDAR before the day starts."""
+    if not is_half_day(ds):
+        return []
+    out = []
+
+    def add(strat, slots):
+        done = {r.get("slot") for r in st.signals_for(ds, strat)}
+        out.extend((strat, x) for x in slots if x >= HALF_DAY_LAST_ENTRY and x not in done)
+
+    if cfg.get("metf", {}).get("enabled"):
+        add("METF", cfg["metf"].get("slots", []))
+    for strat in ("MEIC", "MNG", "LATE") + CONDOR_LADDERS:
+        c = cfg.get(strat.lower(), {})
+        if c.get("enabled"):
+            add(strat, c.get("slots", []))
+    for strat in ("ORB", "OCB"):
+        c = cfg.get(strat.lower(), {})
+        if c.get("enabled"):
+            add(strat, c.get("check_slots", []))
+    for strat in ("PBW", "FLY"):
+        c = cfg.get(strat.lower(), {})
+        if c.get("enabled") and c.get("entry_time"):
+            add(strat, [c["entry_time"]])
+    b = cfg.get("band", {})
+    if b.get("enabled") and b.get("trade_enabled", True) and b.get("entry_time"):
+        add("BAND", [b["entry_time"]])
+    return out
+
+
+def reload_until(fl: dict, ds: str) -> str:
+    """FLYR's last reload time, capped at 12:30 on half days."""
+    u = fl.get("reload_until", "14:45")
+    return min(u, HALF_DAY_LAST_ENTRY) if is_half_day(ds) else u
+
+
+def mng_regime_retry(day_row: dict, ds: str, read=None) -> str:
+    """Owner 2026-12-04 "yes MNG retry": when the 09:00 regime read came back
+    unknown, ask again (once per MNG slot). The first known answer becomes the
+    day's tag (saved to day.csv with a note); the trading rule is unchanged."""
+    if (day_row.get("gex_sign") or "unknown") != "unknown":
+        return day_row["gex_sign"]
+    if read is None:
+        import paper_data as pd_
+        read = pd_.gex_sign
+    try:
+        sign = read()
+    except Exception:
+        sign = "unknown"
+    if sign in ("positive", "negative"):
+        day_row["gex_sign"] = sign
+        note = f"gex re-read {now_et().strftime('%H:%M')} ET: {sign}"
+        day_row["notes"] = "; ".join(x for x in (day_row.get("notes"), note) if x)
+        try:
+            st.update_day(ds, {"gex_sign": sign, "notes": day_row["notes"]})
+        except Exception as e:
+            print(f"day row update failed: {e}", flush=True)
+        print(f"MNG regime: {note}", flush=True)
+    return day_row.get("gex_sign") or "unknown"
+
+
 def mng_day_ok(gex_sign: str) -> bool:
     """MNG trades ONLY when the morning GEX tag is negative — unknown is a
     no-trade day (a clean test needs a clean gate)."""
@@ -659,7 +737,7 @@ def flyr_due(cfg: dict, d: str) -> bool:
     groups, _ = fly_chain_state(rows)
     return flyr_reload_action(groups, attempts, int(fl.get("max_reloads", 2)),
                               now_et().strftime("%H:%M"),
-                              fl.get("reload_until", "14:45"))
+                              reload_until(fl, d))
 
 
 def orb_traded(d: str, strat: str = "ORB") -> bool:
@@ -1399,6 +1477,9 @@ def cmd_run(cfg: dict):
         return
     print(f"paper run {ds} | budget ${float(day_row.get('risk_budget') or 0):.0f} "
           f"| gex {day_row.get('gex_sign')}", flush=True)
+    for strat, slot in half_day_late_slots(cfg, ds):
+        _skip_row(cfg, day_row, strat, slot, "CALENDAR",
+                  f"half day: last entry before {HALF_DAY_LAST_ENTRY}, close 13:00")
 
     settle_done_flag = {"done": False}
 
@@ -1488,6 +1569,8 @@ def cmd_run(cfg: dict):
                 t = at(slot, d)
                 if now < t:
                     continue
+                if not mng_day_ok(day_row.get("gex_sign")):
+                    mng_regime_retry(day_row, ds)
                 if not mng_day_ok(day_row.get("gex_sign")):
                     _skip_row(cfg, day_row, "MNG", slot, "REGIME",
                               f"gex={day_row.get('gex_sign') or 'unknown'}")
@@ -1605,7 +1688,8 @@ def cmd_run(cfg: dict):
                                   "DATA", str(e))
 
         # ── tracking / settle / containment ──
-        settle_t, contain_t = at(SETTLE_TIME, d), at(CONTAIN_TIME, d)
+        settle_hm, contain_hm = close_times(ds)
+        settle_t, contain_t = at(settle_hm, d), at(contain_hm, d)
         if st.open_positions():
             if now >= settle_t:
                 try:

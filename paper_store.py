@@ -128,6 +128,25 @@ def update_position(position_id: str, updates: dict, allow: set) -> bool:
     return hit
 
 
+def update_day(d: str, updates: dict) -> bool:
+    """Late regime read (owner 2026-12-04 "yes MNG retry"): only gex_sign and
+    notes on the day's row may change; everything else is append-only."""
+    bad = set(updates) - {"gex_sign", "notes"}
+    if bad:
+        raise ValueError(f"day columns are append-only: {sorted(bad)}")
+    rows = read("day")
+    hit = False
+    for r in rows:
+        if r.get("date") == d:
+            for k, v in updates.items():
+                r[k] = "" if v is None else v
+            hit = True
+            break
+    if hit:
+        _rewrite("day", rows)
+    return hit
+
+
 def update_band(d: str, updates: dict) -> bool:
     """Fill the settlement columns (spx_close, contained) on the day's band row."""
     bad = set(updates) - {"spx_close", "contained"}
