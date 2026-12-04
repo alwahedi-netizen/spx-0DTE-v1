@@ -31,6 +31,8 @@
  "decisions": [
   {
    "title": "Should we test a \"volatility check\" before our options trades?",
+   "decide": "Approve Phase 1 of a volatility check before MEIC, MNG and FLY open trades (paper only)?",
+   "why": "It could cut size on days when options are cheap relative to real moves, the days that cost us most.",
    "detail": [
     "**What it is:** before MEIC, MNG or FLY opens a trade, compare how far the market has really moved over the last 5 days with how far the options market expected it to move. Then trade normal size, smaller, or skip the day.",
     "**Why now:** it was the best new options idea tonight (29.5 of 40 points; 28+ means worth testing). It is backed by a 193-day study of SPY options and an April 2026 academic paper.",
@@ -41,6 +43,8 @@
   },
   {
    "title": "Should we stop running MEP (and keep MPM and OCB)?",
+   "decide": "Retire MEP and keep MPM and OCB running on paper?",
+   "why": "MEP has not earned its place; the other two still have something to prove.",
    "detail": [
     "**What they are:** three experiments that run in the paper lab but are not in its official line-up:",
     "• **MEP** sells only the downside (put) half of MEIC, in the afternoon.",
@@ -53,6 +57,8 @@
   },
   {
    "title": "Please confirm the interest rates the currency strategies use",
+   "decide": "Confirm the central-bank rates the currency carry strategies use?",
+   "why": "They are placeholders today, so the carry results cannot be trusted until you confirm them.",
    "detail": [
     "**Why it matters:** the currency \"carry\" strategies buy currencies with high interest rates and sell those with low rates, so they need each country's central-bank rate. Those rates are still placeholder numbers from setup, so this month's carry results can't be trusted.",
     "**What to do:** open paper.sahmi.ae/fx, check the policy-rate table against current central-bank rates, correct anything wrong, then reply."

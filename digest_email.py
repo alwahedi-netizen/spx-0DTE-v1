@@ -16,7 +16,7 @@ Worked example (the first nightly digest, 2026-11-07): digest_example.json
 Schema
   {"date": "Sat 7 Nov 2026", "prepared": "23:10 UAE", "headline": "...",
    "kpis": [{"label", "value", "sub", "tone": "pos|neg|neutral"}],     # 2-4 tiles
-   "decisions": [{"title", "detail" (text or list of paragraphs), "reply"}],   # [] = none
+   "decisions": [{"title", "decide" (one line, optional), "why" (one line, optional), "detail" (text or list of paragraphs), "reply"}],   # [] = none
    "sections": [{"title", "blocks": [
        {"type": "para", "text"},
        {"type": "bullets", "items": [text, ...]},
@@ -137,13 +137,17 @@ def render(d):
                    f'cellspacing="0" cellpadding="0">{"".join(rows)}</table></td></tr>')
     # decisions
     dec = d.get("decisions") or []
-    inner = _h(1, f"Decisions for you ({len(dec)})")
+    inner = _h(1, f"\U0001F534 Decisions for you ({len(dec)})" if dec else "Decisions for you (0)")
     if not dec:
         inner += f'<p style="margin:0 0 12px;font-size:15px;color:{INK}">None tonight.</p>'
     for n, x in enumerate(dec, 1):
-        inner += (f'<div style="margin:0 0 12px;padding:12px;border:1px solid {LINE};border-left:4px solid {GOLD};'
+        inner += (f'<div style="margin:0 0 12px;padding:12px;border:1px solid {LINE};border-left:4px solid {RED};'
                   f'border-radius:6px">'
-                  f'<div style="font-size:15px;font-weight:700;color:{INK}">{n}. {_t(x["title"])}</div>'
+                  f'<div style="font-size:15px;font-weight:700;color:{INK}">\U0001F534 DECISION {n} \u00b7 {_t(x["title"])}</div>'
+                  + (f'<div style="font-size:14px;line-height:1.5;color:{INK};margin-top:6px"><b>Decide:</b> {_t(x["decide"])}</div>'
+                     if x.get("decide") else "")
+                  + (f'<div style="font-size:14px;line-height:1.5;color:{INK};margin-top:4px"><b>Why:</b> {_t(x["why"])}</div>'
+                     if x.get("why") else "")
                   + "".join(f'<div style="font-size:14px;line-height:1.5;color:{INK};margin-top:6px">{_t(par)}</div>'
                             for par in (x.get("detail") if isinstance(x.get("detail"), list) else [x.get("detail", "")]))
                   + (f'<div style="margin-top:8px;font-size:13px;color:{MUTED}">Reply: <span style="display:inline-block;'
@@ -183,7 +187,7 @@ def _selftest():
          "links": [{"label": "L", "url": "https://x"}]}
     h = render(d)
     assert "<b>bold</b>" in h and "&lt;script&gt;" in h and "<script>" not in h
-    assert h.count("Decisions for you (1)") == 1 and "go X" in h and "max-width:640px" in h
+    assert h.count("Decisions for you (1)") == 1 and "DECISION 1" in h and "go X" in h and "max-width:640px" in h
     assert '<td width="50%"></td>' in h                      # odd KPI count padded
     print("digest_email selftest: ok")
 
@@ -193,5 +197,9 @@ if __name__ == "__main__":
         _selftest()
     else:
         src, dst = sys.argv[1], sys.argv[2]
-        open(dst, "w").write(render(json.load(open(src))))
+        doc = json.load(open(src))
+        for x in doc.get("decisions") or []:  # owner 2026-12-04: every decision states what to decide and why
+            if not (x.get("decide") and x.get("why")):
+                print(f"WARNING: decision {x.get('title')!r} has no 'decide'/'why' line", file=sys.stderr)
+        open(dst, "w").write(render(doc))
         print("wrote", dst)
