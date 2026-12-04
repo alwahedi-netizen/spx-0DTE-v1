@@ -78,6 +78,24 @@ STRATS = {
     # (tick "dry" when arming) rehearses it without real orders.
     "MIIS": {"entry_last": "15:00", "cap": 12, "daily_stop": -1000.0},
 }
+# Half days (owner 2026-12-04 "decision 3 ok"): the paper lab takes no entries
+# from 12:30 and settles at the 13:00 close; the live loop mirrors that with a
+# hard entry cut, an earlier last-close time and an earlier settlement time.
+HALF_DAY_ENTRY_LAST = "12:29"       # entries allowed while hm <= this
+
+
+def day_times(ds: str) -> dict:
+    """Live loop clock for one session: last close attempt and settlement."""
+    import paper_engine as pe
+    if pe.is_half_day(ds):
+        return {"half": True, "late_close": "12:57", "settled": "13:07"}
+    return {"half": False, "late_close": "15:57", "settled": "16:07"}
+
+
+def entry_last(cfg: dict, ds: str) -> str:
+    return min(cfg["entry_last"], HALF_DAY_ENTRY_LAST) if day_times(ds)["half"] else cfg["entry_last"]
+
+
 GLOBAL_DAILY_STOP = -2000.0   # realized $ across ALL live strategies
 
 QTY = 1                  # pilot size; hard cap below
@@ -375,7 +393,7 @@ def plan_actions(paper_sides: list, ledger: dict, now_iso: str, *,
         if lrow is None:
             if exited or strat in paused or strat in halted:
                 continue
-            if hm > cfg["entry_last"] or n_today.get(strat, 0) >= cfg["cap"]:
+            if hm > entry_last(cfg, now.date().isoformat()) or n_today.get(strat, 0) >= cfg["cap"]:
                 continue
             try:
                 age = (now - datetime.fromisoformat(p["signal_ts"])).total_seconds()
@@ -746,7 +764,8 @@ def _close_side(br, r, reason, exit_theo, rung=0):
     credit_pos = _is_credit_row(r)
     # In the final minutes Schwab rejects 0DTE closes ("contract no longer
     # valid") — stop trying and let settlement reconcile book the row.
-    if r.get("expiry") == _now().date().isoformat() and             _now().strftime("%H:%M") >= "15:57":
+    today = _now().date().isoformat()
+    if r.get("expiry") == today and _now().strftime("%H:%M") >= day_times(today)["late_close"]:
         r.update(status="STUCK",
                  note=((r.get("note") or "") + " | too late to close, will "
                        "cash-settle").strip(" |"))
@@ -901,7 +920,7 @@ def _reconcile_settlement(get_br, ledger, ds, hm):
     fixed_past = False
     for r in list(ledger.values()) + list(past.values()):
         day = r.get("expiry") or ""
-        if (not day or day > ds or (day == ds and hm < "16:07")
+        if (not day or day > ds or (day == ds and hm < day_times(ds)["settled"])
                 or r["status"] not in ("OPEN", "CLOSING", "STUCK")):
             continue
         close = pe.spx_close_for(day)   # band 16:05 tick, else next session's prior_close

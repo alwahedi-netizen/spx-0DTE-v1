@@ -1036,6 +1036,19 @@ def test_half_day_and_mng_retry():
         pass
     ok("day rows: only gex_sign and notes can change")
 
+    import live_meic as lm
+    assert lm.day_times("2026-12-24") == {"half": True, "late_close": "12:57", "settled": "13:07"}
+    assert lm.day_times("2026-12-23")["late_close"] == "15:57"
+    assert lm.entry_last(lm.STRATS["MIIS"], "2026-12-24") == "12:29"
+    assert lm.entry_last(lm.STRATS["MIIS"], "2026-12-23") == "15:00"
+    side = {"position_id": "2026-12-24-MIIS-12:30-PUT", "strategy": "MIIS", "signal_ts": "2026-12-24T12:30:05-05:00",
+            "exit_ts": ""}
+    kw = dict(armed_strats={"MIIS"}, paused=set(), halted=set())
+    assert lm.plan_actions([side], {}, "2026-12-24T12:30:40-05:00", **kw) == []
+    early = dict(side, position_id="2026-12-24-MIIS-12:00-PUT", signal_ts="2026-12-24T12:00:05-05:00")
+    assert lm.plan_actions([early], {}, "2026-12-24T12:00:40-05:00", **kw)[0][0] == "open"
+    ok("live loop on half days: no entry from 12:30, last close 12:57, settlement 13:07")
+
 
 if __name__ == "__main__":
     for t in (test_ema_state, test_strike_walk, test_band, test_containment,
