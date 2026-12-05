@@ -39,7 +39,17 @@
     "**The catch:** a quick look at our own 45 days of data shows the opposite of the paper's claim. MEIC earned more after the market moved MORE than expected.",
     "**Recommendation:** approve a paper-only study. I fix which direction to test before looking at more data, so we can't fool ourselves. No real money is involved."
    ],
-   "reply": "go VRP gate Phase 1"
+   "options": [
+    {
+     "code": "A",
+     "text": "Approve a paper-only Phase 1 study",
+     "rec": true
+    },
+    {
+     "code": "B",
+     "text": "Drop the idea"
+    }
+   ]
   },
   {
    "title": "Should we stop running MEP (and keep MPM and OCB)?",
@@ -53,7 +63,17 @@
     "**The numbers:** MEP has lost **$3,433** over 57 trades. It earns only 54 cents for every dollar it loses, the worst record in the lab. MPM is roughly flat (+$189 over 48 trades). OCB is +$1,305, but over only 7 trades, too few to judge.",
     "**Recommendation:** retire MEP. Keep MPM and OCB on paper until each has about 100 trades."
    ],
-   "reply": "retire MEP · keep MPM, OCB"
+   "options": [
+    {
+     "code": "A",
+     "text": "Retire MEP, keep MPM and OCB on paper",
+     "rec": true
+    },
+    {
+     "code": "B",
+     "text": "Keep all three running"
+    }
+   ]
   },
   {
    "title": "Please confirm the interest rates the currency strategies use",
@@ -63,7 +83,17 @@
     "**Why it matters:** the currency \"carry\" strategies buy currencies with high interest rates and sell those with low rates, so they need each country's central-bank rate. Those rates are still placeholder numbers from setup, so this month's carry results can't be trusted.",
     "**What to do:** open paper.sahmi.ae/fx, check the policy-rate table against current central-bank rates, correct anything wrong, then reply."
    ],
-   "reply": "rates confirmed"
+   "options": [
+    {
+     "code": "A",
+     "text": "Confirm the rates as listed",
+     "rec": true
+    },
+    {
+     "code": "B",
+     "text": "Send corrected rates"
+    }
+   ]
   }
  ],
  "sections": [

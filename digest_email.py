@@ -16,7 +16,7 @@ Worked example (the first nightly digest, 2026-11-07): digest_example.json
 Schema
   {"date": "Sat 7 Nov 2026", "prepared": "23:10 UAE", "headline": "...",
    "kpis": [{"label", "value", "sub", "tone": "pos|neg|neutral"}],     # 2-4 tiles
-   "decisions": [{"title", "decide" (one line, optional), "why" (one line, optional), "detail" (text or list of paragraphs), "reply"}],   # [] = none
+   "decisions": [{"title", "decide" (What to decide, one line), "why" (Why it matters), "options" ([{"code": "A", "text", "rec": true}]; reply codes like "1A or 1B" are generated), "detail" (text or list of paragraphs, shown small below), "reply" (only when there are no options)}],   # [] = none
    "sections": [{"title", "blocks": [
        {"type": "para", "text"},
        {"type": "bullets", "items": [text, ...]},
@@ -140,19 +140,23 @@ def render(d):
     inner = _h(1, f"\U0001F534 Decisions for you ({len(dec)})" if dec else "Decisions for you (0)")
     if not dec:
         inner += f'<p style="margin:0 0 12px;font-size:15px;color:{INK}">None tonight.</p>'
+    row = f'<div style="font-size:14px;line-height:1.5;color:{INK};margin-top:4px">'
     for n, x in enumerate(dec, 1):
+        opts = x.get("options") or []
+        tick = " \u2705"
+        otext = " / ".join(f'{_t(o["code"])}{tick if o.get("rec") else ""} {_t(o["text"])}' for o in opts)
+        reply = " or ".join(f'{n}{o["code"]}' for o in opts) if opts else x.get("reply")
         inner += (f'<div style="margin:0 0 12px;padding:12px;border:1px solid {LINE};border-left:4px solid {RED};'
                   f'border-radius:6px">'
-                  f'<div style="font-size:15px;font-weight:700;color:{INK}">\U0001F534 DECISION {n} \u00b7 {_t(x["title"])}</div>'
-                  + (f'<div style="font-size:14px;line-height:1.5;color:{INK};margin-top:6px"><b>Decide:</b> {_t(x["decide"])}</div>'
-                     if x.get("decide") else "")
-                  + (f'<div style="font-size:14px;line-height:1.5;color:{INK};margin-top:4px"><b>Why:</b> {_t(x["why"])}</div>'
-                     if x.get("why") else "")
-                  + "".join(f'<div style="font-size:14px;line-height:1.5;color:{INK};margin-top:6px">{_t(par)}</div>'
-                            for par in (x.get("detail") if isinstance(x.get("detail"), list) else [x.get("detail", "")]))
-                  + (f'<div style="margin-top:8px;font-size:13px;color:{MUTED}">Reply: <span style="display:inline-block;'
+                  f'<div style="font-size:15px;font-weight:700;color:{INK}">\U0001F534 DECISION {n}: {_t(x["title"])}</div>'
+                  + (row + f'<b>What to decide:</b> {_t(x["decide"])}</div>' if x.get("decide") else "")
+                  + (row + f'<b>Why it matters:</b> {_t(x["why"])}</div>' if x.get("why") else "")
+                  + (row + f'<b>Options:</b> {otext}</div>' if opts else "")
+                  + (f'<div style="margin-top:6px;font-size:14px;color:{INK}"><b>Reply with:</b> <span style="display:inline-block;'
                      f'padding:2px 8px;border-radius:4px;background:{BG};color:{INK};font-family:Menlo,Consolas,monospace">'
-                     f'{_t(x["reply"])}</span></div>' if x.get("reply") else "")
+                     f'{_t(reply)}</span></div>' if reply else "")
+                  + "".join(f'<div style="font-size:13px;line-height:1.5;color:{MUTED};margin-top:6px">{_t(par)}</div>'
+                            for par in (x.get("detail") if isinstance(x.get("detail"), list) else [x.get("detail", "")]) if par)
                   + '</div>')
     out.append(_card(inner))
     # sections
@@ -187,7 +191,10 @@ def _selftest():
          "links": [{"label": "L", "url": "https://x"}]}
     h = render(d)
     assert "<b>bold</b>" in h and "&lt;script&gt;" in h and "<script>" not in h
-    assert h.count("Decisions for you (1)") == 1 and "DECISION 1" in h and "go X" in h and "max-width:640px" in h
+    assert h.count("Decisions for you (1)") == 1 and "DECISION 1" in h
+    h2 = render({"date": "x", "headline": "h", "decisions": [{"title": "T", "decide": "D", "why": "W",
+                 "options": [{"code": "A", "text": "yes", "rec": True}, {"code": "B", "text": "no"}]}]})
+    assert "What to decide:" in h2 and "Why it matters:" in h2 and "A \u2705 yes / B no" in h2 and "1A or 1B" in h2 and "go X" in h and "max-width:640px" in h
     assert '<td width="50%"></td>' in h                      # odd KPI count padded
     print("digest_email selftest: ok")
 
@@ -201,5 +208,7 @@ if __name__ == "__main__":
         for x in doc.get("decisions") or []:  # owner 2026-12-04: every decision states what to decide and why
             if not (x.get("decide") and x.get("why")):
                 print(f"WARNING: decision {x.get('title')!r} has no 'decide'/'why' line", file=sys.stderr)
+            if not x.get("options"):
+                print(f"WARNING: decision {x.get('title')!r} has no options (A/B with a \u2705 recommendation)", file=sys.stderr)
         open(dst, "w").write(render(doc))
         print("wrote", dst)
