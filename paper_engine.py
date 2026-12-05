@@ -45,7 +45,12 @@ CONFIG_FILE = BASE_DIR / "paper_config.yaml"
 
 PREMARKET_TIME = "09:00"
 TRACK_START = "09:35"
-SETTLE_TIME = "16:00"
+# Owner 2026-12-04 decision "2A": expiring positions settle on the official
+# close, read at 16:05 (the same tick that fills band.csv spx_close), not a live
+# quote taken at 16:00 that can still be 0.1-0.6 pt off the final print. Stop /
+# take-profit tracking ends at the market close (MARKET_CLOSE).
+MARKET_CLOSE = "16:00"
+SETTLE_TIME = "16:05"
 CONTAIN_TIME = "16:05"
 TRACK_INTERVAL_S = 60        # spec allows dropping to 2-3 min if rate-limited
 SLOT_GRACE_MIN = 5           # a slot missed by more than this logs SKIP/DATA
@@ -58,7 +63,7 @@ STRIKE_STEP = 5.0
 # entries at/after 12:30, and everything settles at the 13:00 close.
 EARLY_CLOSE = {"2026-11-27", "2026-12-24", "2027-11-26"}
 HALF_DAY_LAST_ENTRY = "12:30"
-HALF_DAY_SETTLE, HALF_DAY_CONTAIN = "13:00", "13:05"
+HALF_DAY_CLOSE, HALF_DAY_SETTLE, HALF_DAY_CONTAIN = "13:00", "13:05", "13:05"
 
 FOMC_2026 = {"2026-01-28", "2026-03-18", "2026-04-29", "2026-06-17",
              "2026-07-29", "2026-09-16", "2026-10-28", "2026-12-09"}
@@ -624,8 +629,13 @@ def is_half_day(ds: str) -> bool:
 
 
 def close_times(ds: str) -> tuple:
-    """(settle, containment) times — 13:00/13:05 on half days."""
+    """(settle, containment) times — 16:05/16:05, or 13:05/13:05 on half days."""
     return (HALF_DAY_SETTLE, HALF_DAY_CONTAIN) if is_half_day(ds) else (SETTLE_TIME, CONTAIN_TIME)
+
+
+def market_close(ds: str) -> str:
+    """When stop / take-profit tracking ends: 16:00, or 13:00 on half days."""
+    return HALF_DAY_CLOSE if is_half_day(ds) else MARKET_CLOSE
 
 
 def half_day_late_slots(cfg: dict, ds: str) -> list:
@@ -1690,13 +1700,18 @@ def cmd_run(cfg: dict):
         # ── tracking / settle / containment ──
         settle_hm, contain_hm = close_times(ds)
         settle_t, contain_t = at(settle_hm, d), at(contain_hm, d)
+        close_t = at(market_close(ds), d)
         if st.open_positions():
             if now >= settle_t:
                 try:
-                    do_settle(cfg, pd_.spx_last())
+                    px = settle_done_flag.get("px") or pd_.spx_last()
+                    settle_done_flag["px"] = px          # one close for settlement AND band.csv
+                    do_settle(cfg, px)
                     settle_done_flag["done"] = True
                 except pd_.PaperDataError as e:
                     print(f"settle failed (retrying next cycle): {e}", flush=True)
+            elif now >= close_t:
+                pass                                     # market closed: wait for the final print
             elif now >= at(TRACK_START, d):
                 try:
                     chain, expiry = get_chain()
@@ -1709,7 +1724,9 @@ def cmd_run(cfg: dict):
             needs_contain = brow is not None and (brow.get("contained") or "") == ""
             if needs_contain:
                 try:
-                    do_containment(ds, pd_.spx_last())
+                    px = settle_done_flag.get("px") or pd_.spx_last()
+                    settle_done_flag["px"] = px
+                    do_containment(ds, px)
                     needs_contain = False
                 except pd_.PaperDataError as e:
                     print(f"containment failed (retrying next cycle): {e}", flush=True)

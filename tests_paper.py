@@ -998,8 +998,9 @@ def test_half_day_and_mng_retry():
     ok("half-day list matches the stocks engine's")
     cfg = pe.load_config()
     hd, normal = "2026-12-24", "2026-12-23"
-    assert pe.close_times(hd) == ("13:00", "13:05") and pe.close_times(normal) == (pe.SETTLE_TIME, pe.CONTAIN_TIME)
-    ok("half day settles at the 13:00 close, normal days at 16:00")
+    assert pe.close_times(hd) == ("13:05", "13:05") and pe.close_times(normal) == ("16:05", "16:05")
+    assert pe.market_close(hd) == "13:00" and pe.market_close(normal) == "16:00"
+    ok("settlement on the official close: tracking stops at 16:00 (13:00 half day), settle + band at 16:05 (13:05)")
     late = pe.half_day_late_slots(cfg, hd)
     assert late and all(slot >= "12:30" for _, slot in late)
     assert not pe.half_day_late_slots(cfg, normal)
