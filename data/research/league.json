@@ -1,12 +1,20 @@
 {
  "started": "2026-11-11",
  "rule_source": "RESEARCH.md \u00a7 LEAGUE (owner 2026-11-11)",
- "season": "2026-11 (trial: rounds 2026-11-14, 2026-11-21, 2026-11-28)",
+ "season": "2026-12 (first full season; rounds 2026-12-05, 12-12, 12-19, 12-26). November trial season final kept in november_final; teams.*.points = December season points",
  "teams": {
   "options": {
-   "budget_per_week": 20,
-   "points": -5,
+   "budget_per_week": 10,
+   "points": 3,
    "events": [
+    {
+     "round": "2026-12-05",
+     "points": 3,
+     "why": "Error caught in Stocks' STKBOOKEW (red team): the test changed the benchmark (SPY->RSP) AND the window (2000->2003-06) at once, so its pre-registered reading would have blamed equal weighting for the drop in active t (3.93->1.68); on the same 2003-07..2024-10 months STKBOOK vs SPY is t 2.81 vs RSP t 2.05 (monthly) and SPY/RSP compounded alike - the drop is mostly the 2000-03 window. Confirmed by the lead; it stopped a misapplied downgrade of STKBOOK and a switch of the portfolio desk's stock sleeve to RSP"
+    }
+   ],
+   "november_points": -5,
+   "november_events": [
     {
      "round": "2026-11-21",
      "points": -5,
@@ -16,8 +24,10 @@
   },
   "stocks": {
    "budget_per_week": 10,
-   "points": 5,
-   "events": [
+   "points": 0,
+   "events": [],
+   "november_points": 5,
+   "november_events": [
     {
      "round": "2026-11-14",
      "points": 3,
@@ -32,8 +42,10 @@
   },
   "bonds": {
    "budget_per_week": 10,
-   "points": 3,
-   "events": [
+   "points": 0,
+   "events": [],
+   "november_points": 3,
+   "november_events": [
     {
      "round": "2026-11-21",
      "points": 3,
@@ -43,8 +55,10 @@
   },
   "commodities": {
    "budget_per_week": 10,
-   "points": 8,
-   "events": [
+   "points": 0,
+   "events": [],
+   "november_points": 8,
+   "november_events": [
     {
      "round": "2026-11-14",
      "points": 3,
@@ -65,12 +79,16 @@
   "fx": {
    "budget_per_week": 5,
    "points": 0,
-   "events": []
+   "events": [],
+   "november_points": 0,
+   "november_events": []
   },
   "crypto": {
-   "budget_per_week": 5,
-   "points": 9,
-   "events": [
+   "budget_per_week": 8,
+   "points": 0,
+   "events": [],
+   "november_points": 9,
+   "november_events": [
     {
      "round": "2026-11-14",
      "points": 3,
@@ -170,9 +188,82 @@
     "crypto": 9
    },
    "notes": "Last round of the November trial season. All 10 tests FAIL; CPFACTOR not run (replication), BTCSEASON replicated (0 tests), MEIC20GATE not ready (11/15 sessions). CORRMOMREV vault NOT spent (never a harness PASS; RESEARCH.md 2b)."
+  },
+  {
+   "date": "2026-12-05",
+   "season": "2026-12",
+   "budgets": {
+    "options": 10,
+    "stocks": 10,
+    "bonds": 10,
+    "commodities": 10,
+    "fx": 5,
+    "crypto": 8
+   },
+   "tests": {
+    "options": 2,
+    "stocks": 1,
+    "bonds": 1,
+    "commodities": 1,
+    "fx": 1,
+    "crypto": 1
+   },
+   "tests_detail": {
+    "options": [
+     "O-2026-11-28-MEIC20GATE (judged once 2026-12-03, FAIL on the tail rule; family O-MEIC20)",
+     "O-2026-12-05-JOURNALQA2 (FAIL: 17 rounding flags + 12 real settlement-quote gaps)"
+    ],
+    "stocks": [
+     "L-2026-12-05-STKBOOKEW (FAIL vs RSP, conf 98.1%, t 1.68)"
+    ],
+    "bonds": [
+     "L-2026-12-05-VTBOND (FAIL, Sharpe 0.21 vs 0.23)"
+    ],
+    "commodities": [
+     "L-2026-12-05-CMDVMP (FAIL, Sharpe 0.03 vs 0.06)"
+    ],
+    "fx": [
+     "L-2026-12-05-FIXHEDGE (FAIL, sign reversed, t -3.89)"
+    ],
+    "crypto": [
+     "L-2026-12-05-SLEEVEBAND (FAIL, conf 84.9%)"
+    ]
+   },
+   "pending": [
+    "O-2026-12-04-MIISCONFIRM (NOT_READY until 15 MEIC sessions from 2026-12-07; not a trial this round)"
+   ],
+   "red_team": {
+    "options_on_stocks": "STKBOOKEW: benchmark and window changed together; same-window comparison shows the drop is mostly 2000-03, not equal weight (error caught, +3)",
+    "stocks_on_bonds": "VTBOND: no error; drawdown cut = lower average exposure (0.85x), vol timing itself lowers Sharpe",
+    "bonds_on_commodities": "CMDVMP: no error, no look-ahead; DBC's drawdown is a slow grind vol scaling cannot cut",
+    "commodities_on_fx": "FIXHEDGE: no artefact; the reversed effect is robust (all six currencies, three sub-periods, placebo days null)",
+    "fx_on_crypto": "SLEEVEBAND: no error; gains concentrated in 2015/2017/2019, gives back 2020-21",
+    "crypto_on_options": "MEIC20GATE verdict stands (worst days 11-16/11-17 untouched by the 12-02/12-03 settlement gaps); JOURNALQA2's settlement finding re-derived independently"
+   },
+   "harness_pass": 0,
+   "vault_tests": 0,
+   "near_misses": [],
+   "errors_caught": 1,
+   "portfolio_desk": {
+    "book": "61 saved series covering 2008-01..2024-10 (vault series excluded), inverse-vol: Sharpe 1.53, 4.0%/yr at 2.6% vol, worst drop -3.2% (2007-12..2024-10)",
+    "marginal_at_10pct": {
+     "L-2026-12-05-STKBOOKEW": "corr 0.69, -0.21",
+     "L-2026-12-05-VTBOND": "corr 0.14, -0.09",
+     "L-2026-12-05-SLEEVEBAND": "corr 0.64, -0.11 (2014-10..2024-10 window; static BTC10 -0.12)"
+    }
+   },
+   "table": {
+    "options": 3,
+    "stocks": 0,
+    "bonds": 0,
+    "commodities": 0,
+    "fx": 0,
+    "crypto": 0
+   },
+   "notes": "First December round. 7 trials in all (budgets 10/10/10/10/5/8). No harness PASS, no vault. KNOWLEDGE queue was stale (MBSVOL, RNDQUAL had already run 2026-11-14); queues rebuilt in KNOWLEDGE.md. Owner decision raised: settle lab expiries on the official close."
   }
  ],
- "budget_note": "owner 2026-11-11: multiply by 5 (was 4/2/2/2/1/1); month-end minimum 5",
+ "budget_note": "owner 2026-11-11: multiply by 5 (was 4/2/2/2/1/1); month-end minimum 5. December 2026 (from 2026-12-05): options 10 (last, -50%), stocks 10, bonds 10, commodities 10, fx 5, crypto 8 (leader, +50% rounded up)",
  "november_final": {
   "table": {
    "options": -5,
@@ -192,6 +283,7 @@
    "fx": 5,
    "crypto": 8
   },
-  "note": "Budgets apply from the first December round (2026-12-05) per RESEARCH.md LEAGUE: leader +50% (5 -> 7.5, rounded up to 8), last -50% (20 -> 10), minimum 5; reported in the 2026-12-05 digest."
+  "note": "Budgets apply from the first December round (2026-12-05) per RESEARCH.md LEAGUE: leader +50% (5 -> 7.5, rounded up to 8), last -50% (20 -> 10), minimum 5; reported in the 2026-12-05 digest.",
+  "status": "recorded: leader crypto 9, last options -5; December budgets applied from round 2026-12-05"
  }
 }

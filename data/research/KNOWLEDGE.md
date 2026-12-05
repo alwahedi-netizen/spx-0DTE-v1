@@ -43,8 +43,10 @@ ingredients from the shortlist first.
 | 0 | ~~R-2026-11-07-FOMCUSD~~ | — | **WITHDRAWN 2026-11-10:** Yahoo `=X` values are start-of-day prices, so it measured the day BEFORE each FOMC decision; removed from the book (series moved to series_withdrawn/) |
 | 4 | R-2026-11-14-CORRMOMREV (commodity correlation-switched momentum/reversal, long/short DB sectors) | diversifier, conditional-edge | League round 1: 99.86%, fails only t >= 3; corr 0.03 to the book, +0.14 book Sharpe at 10%; fitted setting (honest Sharpe ~0.4); round 2: independent 10-ETF check PARTIAL (beats both legs, Sharpe 0.11) — stays 4, vault allowed |
 | 3 | L-2026-11-21-EOMCREDIT (LQD over the last 3 days of the month) | risk-reducer, diversifier | Fails alone (conf 66%) but +0.12 book Sharpe at 10%, worst drop −12% vs −18% (AGG) |
+| 3 | O-2026-11-28-MEIC20GATE / MIIS (1.5x stop) | conditional-edge | Gate FAIL on the tail rule only: +$393.80/day vs MEIC (P 0.9989) but worst day −$826 vs −$747.50; confirmation O-2026-12-04-MIISCONFIRM pending (15 sessions from 12-07) |
+| 3 | L-2026-12-05-VTBOND (TLT at a 10% vol target) | risk-reducer | Worst drop −34% vs −48% only through lower average exposure (0.85x); Sharpe 0.21 vs 0.23 — keep as a sizing note, not a signal |
 | 3 | O-2026-11-21-LOCKOUTOOS / MIIL (no new MEIC side after a same-side stop) | conditional-edge | Saved $2.7k in the −9% week, matches the MIIL paper lane; trend-day effect only so far — re-judge after 10+ range days |
-| 4 | L-2026-11-14-STKBOOK (4 point-in-time stock sleeves) | conditional-edge | League round 1: fails only deflated Sharpe 0.947; alpha ~3%/yr t 3.4 net of the equal-weight tilt; lowers the book Sharpe (corr 0.63) |
+| 4 | L-2026-11-14-STKBOOK (4 point-in-time stock sleeves) | conditional-edge | League round 1: fails only deflated Sharpe 0.947; alpha ~3%/yr t 3.4 net of the equal-weight tilt; lowers the book Sharpe (corr 0.63) ; **round 4 (STKBOOKEW): vs RSP 2003-24 +2.6%/yr, t 1.68, alpha t 1.66 — but same-window vs SPY is only t 2.8 (monthly): most of the headline t is 2000-03. Stays 4, with that caveat** |
 | 3 | R-2026-11-07-HYTREND (high-yield 200-day trend) | conditional-edge, risk-reducer | Red team: the PASS was stale mutual-fund prices; on HYG it is a modest crash cutter (−14% vs −18%) |
 | 3 | L-2026-11-07-CORRSWITCH (risk parity 2× cut to 1× when stock-bond corr > 0) | conditional-edge, risk-reducer | +12.6%/yr vs +7.7%, worst drop −39% vs −55%; held-out lagged |
 | 3 | R-2026-11-07-GPROF, R-2026-11-07-XSMOMSF (gross profitability; momentum — honest data) | conditional-edge | Beat SPY on survivorship-free data but are the known factors (no alpha); correlate 0.78 with each other |
@@ -326,6 +328,25 @@ Sharadar (survivorship-free + point-in-time) is connected. Retested
     (conf 94.3% -> 91.9%, 5.4% -> 4.9%/yr), CCYDEMAND (67% -> 75%), FXXSMOM,
     PREFOMCDIR, VMEFX (63% -> 54%); FOMCDOL's replication +8.1bp -> +24.7bp
     (t 2.51); FXTSMOM still does not replicate (ours -0.16 vs AQR 0.22).
+40. **League round 4 (2026-12-05, first December round): 7 trials, all FAIL;
+    no vault.** (a) MEIC 2.0 gate judged once (2026-12-03): no lane passed —
+    MIIS +$393.80/day vs MEIC (P 0.9989) failed only the tail rule (worst day
+    −$826 vs −$747.50); the owner pre-registered MIISCONFIRM (15 fresh
+    sessions from 12-07, 25% tail allowance). (b) The paper engine books
+    EXPIRED rows from a ~16:00 live quote, not the official close it records
+    in band.csv: 0.13–0.56 points off on 3 of 5 sessions ($13–56 per side;
+    JOURNALQA2). (c) Vol management is an EQUITY effect in our data: it
+    failed on Treasuries (VTBOND: the drawdown cut is just lower exposure),
+    commodities (CMDVMP: DBC's −76% is a slow grind), BTC and credit. (d) A
+    benchmark change and a window change must never be tested together:
+    STKBOOK vs RSP looked like "the edge is equal weight" until the same-
+    window check showed most of STKBOOK's t is 2000-03 (Options red team).
+    (e) The month-end fix flow shows up REVERSED in daily closes (dollar
+    strengthens on the last day after US-outperformance months, t −3.0, all
+    six currencies, three sub-periods, placebo days null): the source's move
+    is intraday pre-fix, and closes catch the reversal. A reversed rule is a
+    new, vault-only hypothesis. (f) BTC10 on a 5–15% band: same Sharpe with
+    18 trades in 10 years — operations, not edge.
 7. **From the options lab** (RETIRED.md): tight condors die in chop; wide
    unprotected put wings are crash bets (PBW); the negative-GEX regime is the
    lab's strongest measured filter (MNG promoted 2026-11-07).
@@ -348,6 +369,8 @@ Sharadar (survivorship-free + point-in-time) is connected. Retested
 | done 2026-11-11 | RNDREV, RNDSECT, RNDEAP, INTANGVAL, RDINC; VTCREDIT, FFTERM, BONDCARRYX, CYCLEFAC, TSYCALPLUS (PASS → red team → vault FAIL); GOODCARRY, VIXCARRY, DOLCARRY, LRCARRY, RATEMOM; AGSKEW, CMDBAB, CCYVOLTGT, CMDBOOK2, ETFROLL; BTCSLEEVE (static), BTCVMP, BTCTOM, RPCRYPTO, SLEEVEVOL | All FAIL; every FX carry variant below T-bills even with FRED rates |
 | done 2026-11-21 (league round 2) | REBALFR (PASS → red team → vault FAIL), EOMCREDIT, TIPSSEAS; CORRMOMSGL; SPINOFF; QQQBTCBRK, QQQBTCOOS, BTCDVMP; ORGCAP and FXTSMOM not run (replication failed); 9 Options journal studies | All FAIL except LOCKOUTOOS (survives with caveats); FAIRMEIC withdrawn (data error). Queue note: CMDSKEW ag-only and CMDBAB were already run 2026-11-11 |
 | done 2026-11-28 (league round 3) | EAPANN, EAPQTR; FFDEF; CURVESPREAD, CCYDEMAND; FOMCDOL; SLEEVEBEST8 (BTCSEASON replicated); Options JOURNALQA, MPMREVIEW, FLYREVIEW (MEIC20GATE not ready until 15 sessions); CPFACTOR not run (replication) | All FAIL; no near-miss. Queue note: CMDTURN and DUALMOMDB already failed in round 1; INTANGMAGIC dropped (INTANGVAL failed) |
+| done 2026-12-05 (league round 4) | Options MEIC20GATE (judged 12-03, FAIL tail rule), JOURNALQA2; STKBOOKEW; VTBOND; CMDVMP; FIXHEDGE; SLEEVEBAND | All FAIL; no near-miss; Options +3 (red team on STKBOOKEW). Queue note: the 2026-11-11 queue was stale — MBSVOL and RNDQUAL had already run 2026-11-14 |
+| **December queues (rebuilt 2026-12-05)** | **Options:** MIISCONFIRM (15 sessions from 12-07, ~12-28), MPMREVIEW at 45 sessions, FLYREVIEW at 60, OCB 40-trade checkpoint, JOURNALQA monthly (widen Q5 to +-0.011). **Stocks:** STKBOOK ex-2000-03 robustness (descriptive, 0 trials) then OPLEV / ABNCAPEX as lab sleeves on PIT data. **Bonds:** TLTSKIP7 (cousin of EOMTSY — run only as a calendar-sleeve add), SAHMDUR (vault-only: too few events). **Commodities:** DIVRET (Erb-Harvey rebalancing return; replicate first), GASRVP (needs a sourced number). **FX:** FIXREV — the reversed fix rule, pre-registered, family fx-fix-hedge, vault-only; QENDUSD stays parked (effect lives in swaps). **Crypto:** nothing scores >= 60 that is not a sleeve-timing variant (themes 22/26); spend 0-1 tests | Pick from here first |
 | queued by desks (2026-11-11) | FFDEF, MBSVOL (bonds); CMDTURN, DUALMOMDB, CMDASYM (cmd); BTCDVMP, BTCBEST8 (crypto); RNDQUAL, INTANGMAGIC (stocks) | Lower priority if the owner approves the research reset |
 | queued by desks (older) | VTCREDIT, FFTERM, BONDCARRYX (bonds); CMDBAB, CCYVOLTGT, CMDSKEW ag-only (cmd); BTCVMP, BTCTOM, I-2026-11-07-BTCSLEEVE static control, RPCRYPTO, QQQBTCBRK (crypto); RNDREV (stocks); DOLCARRY, VIXCARRY, GOODCARRY, HEDGECARRY (FX — FRED now reachable, default Python user-agent; OECD rates lag ~2 months; NFCI is revised — look-ahead) | Next scripts |
 | harness fixes (new 2026-11-10) | `=X` start-of-day dating; short-leg T-bill sign in simulate(); financing-spread option | Owner's call — reported in the digest |
@@ -364,6 +387,7 @@ Sharadar (survivorship-free + point-in-time) is connected. Retested
 - **Update 2026-11-09:** 29 series → Sharpe 1.51, 2.9%/yr at 1.9% vol, worst
   drop −2.7% (the 20-series book stays at 1.56). Only FOMCMOVE adds (+0.05).
 - **Correction 2026-11-10:** without the two mis-dated FOMC dollar series and with HAVENVOL corrected, the book is 28 series, **Sharpe 1.27**, 3.2%/yr at 2.5% vol, worst drop −4.4%. Best adds at 10%: RND (+0.09), SLEEVETREND (+0.06, BTC exposure), CBOP (+0.04).
+- **Update 2026-12-05 (portfolio desk):** book = the 61 saved series covering 2008-01..2024-10 (vault series excluded), inverse-vol: **Sharpe 1.53, 4.0%/yr at 2.6% vol, worst drop −3.2%** (2007-12..2024-10). Adds at 10%: none this round — STKBOOKEW −0.21 (corr 0.69), VTBOND −0.09 (corr 0.14), SLEEVEBAND −0.11 (corr 0.64, 2014-24 window; static BTC10 −0.12).
 - **Still to do:** rebuild the older shortlist's series (DD-TREND, VTSPYL, HFEA, RPARL…) so they join the book.
 
 Each runs under the vault and automatic trial counting (RESEARCH.md §2b).
