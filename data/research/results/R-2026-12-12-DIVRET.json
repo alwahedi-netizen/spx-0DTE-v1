@@ -1,0 +1,154 @@
+{
+ "idea": "R-2026-12-12-DIVRET",
+ "track": "allocation",
+ "run": "2026-12-12T03:20:55+00:00",
+ "period": [
+  "2007-01-08",
+  "2024-10-31"
+ ],
+ "bench": "DBC",
+ "cost_bps": 5.0,
+ "fin_spread": 0.0,
+ "trials": 1,
+ "notes": "Erb-Harvey diversification return: GLD/SLV/USO/DBA/DBB equal weight, monthly reset, drift in month; bench DBC; 5bp; allocation track; sealed before the vault; family cmd-divret trials 1; replication {\"months\": [\"2007-02\", \"2024-10\", 213], \"basket_geo\": 0.0266, \"avg_asset_geo\": 0.0087, \"realised_div_return\": 0.0179, \"formula_div_return\": 0.0178, \"replicated\": true}; controls {\"never_rebalanced_geo\": 0.03, \"rebalanced_minus_bh\": -0.0034, \"learning_criterion_met\": false, \"with_UNG_geo\": -0.0228, \"DBC_geo\": 0.0035, \"asset_geo\": {\"GLD\": 0.0799, \"SLV\": 0.0456, \"USO\": -0.0895, \"DBA\": 0.0053, \"DBB\": 0.0023}}",
+ "idea_cagr": 0.0289,
+ "bench_cagr": 0.0054,
+ "idea_sharpe": 0.177,
+ "bench_sharpe": 0.059,
+ "idea_maxdd": -0.616,
+ "bench_maxdd": -0.7636,
+ "turnover_per_year": 0.54,
+ "confidence": 0.8123,
+ "years_beating_bench": "11/18",
+ "worst_year": [
+  "2008",
+  -0.2832,
+  -0.318
+ ],
+ "h10": {
+  "years": 10,
+  "windows": 95,
+  "share_beating": 0.8,
+  "median_excess_cagr": 0.0194,
+  "worst_window_excess_cagr": -0.0261,
+  "latest_window": [
+   "2014-10-28",
+   "2024-10-31"
+  ],
+  "latest_idea_cagr": 0.0314,
+  "latest_bench_cagr": 0.0105,
+  "worst_window_idea_cagr": -0.0504,
+  "worst_window_start": "2010-05-11",
+  "status": "PASS"
+ },
+ "h20": {
+  "years": 20,
+  "windows": 0,
+  "status": "INSUFFICIENT"
+ },
+ "calendar_years": {
+  "2007": [
+   0.2927,
+   0.3929
+  ],
+  "2008": [
+   -0.2832,
+   -0.318
+  ],
+  "2009": [
+   0.3552,
+   0.1619
+  ],
+  "2010": [
+   0.2725,
+   0.119
+  ],
+  "2011": [
+   -0.0589,
+   -0.0258
+  ],
+  "2012": [
+   0.0142,
+   0.035
+  ],
+  "2013": [
+   -0.174,
+   -0.0763
+  ],
+  "2014": [
+   -0.1419,
+   -0.281
+  ],
+  "2015": [
+   -0.223,
+   -0.2759
+  ],
+  "2016": [
+   0.1186,
+   0.1856
+  ],
+  "2017": [
+   0.0914,
+   0.0486
+  ],
+  "2018": [
+   -0.1091,
+   -0.1163
+  ],
+  "2019": [
+   0.1333,
+   0.1184
+  ],
+  "2020": [
+   0.0076,
+   -0.0784
+  ],
+  "2021": [
+   0.1829,
+   0.4136
+  ],
+  "2022": [
+   0.0479,
+   0.1934
+  ],
+  "2023": [
+   0.0414,
+   -0.0619
+  ],
+  "2024": [
+   0.2331,
+   0.025
+  ]
+ },
+ "verdict": "PROMISING",
+ "oos_from": "2019-06-28",
+ "oos_idea_sharpe": 0.536,
+ "oos_bench_sharpe": 0.381,
+ "replication": {
+  "months": [
+   "2007-02",
+   "2024-10",
+   213
+  ],
+  "basket_geo": 0.0266,
+  "avg_asset_geo": 0.0087,
+  "realised_div_return": 0.0179,
+  "formula_div_return": 0.0178,
+  "replicated": true
+ },
+ "controls": {
+  "never_rebalanced_geo": 0.03,
+  "rebalanced_minus_bh": -0.0034,
+  "learning_criterion_met": false,
+  "with_UNG_geo": -0.0228,
+  "DBC_geo": 0.0035,
+  "asset_geo": {
+   "GLD": 0.0799,
+   "SLV": 0.0456,
+   "USO": -0.0895,
+   "DBA": 0.0053,
+   "DBB": 0.0023
+  }
+ },
+ "family": "cmd-divret"
+}

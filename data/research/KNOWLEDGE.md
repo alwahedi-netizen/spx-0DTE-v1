@@ -46,7 +46,8 @@ ingredients from the shortlist first.
 | 3 | O-2026-11-28-MEIC20GATE / MIIS (1.5x stop) | conditional-edge | Gate FAIL on the tail rule only: +$393.80/day vs MEIC (P 0.9989) but worst day −$826 vs −$747.50; confirmation O-2026-12-04-MIISCONFIRM pending (15 sessions from 12-07) |
 | 3 | L-2026-12-05-VTBOND (TLT at a 10% vol target) | risk-reducer | Worst drop −34% vs −48% only through lower average exposure (0.85x); Sharpe 0.21 vs 0.23 — keep as a sizing note, not a signal |
 | 3 | O-2026-11-21-LOCKOUTOOS / MIIL (no new MEIC side after a same-side stop) | conditional-edge | Saved $2.7k in the −9% week, matches the MIIL paper lane; trend-day effect only so far — re-judge after 10+ range days |
-| 4 | L-2026-11-14-STKBOOK (4 point-in-time stock sleeves) | conditional-edge | League round 1: fails only deflated Sharpe 0.947; alpha ~3%/yr t 3.4 net of the equal-weight tilt; lowers the book Sharpe (corr 0.63) ; **round 4 (STKBOOKEW): vs RSP 2003-24 +2.6%/yr, t 1.68, alpha t 1.66 — but same-window vs SPY is only t 2.8 (monthly): most of the headline t is 2000-03. Stays 4, with that caveat** |
+| 3 | L-2026-11-14-STKBOOK (4 point-in-time stock sleeves) | conditional-edge | League round 1: fails only deflated Sharpe 0.947; alpha ~3%/yr t 3.4 net of the equal-weight tilt; lowers the book Sharpe (corr 0.63) ; round 4 (STKBOOKEW): vs RSP 2003-24 +2.6%/yr, t 1.68 — same-window vs SPY only t 2.8: most of the headline t is 2000-03. **Round 5 (STKBOOKX, descriptive): ex 2000-03 the FF5+Mom alpha is +1.55%/yr, t 1.88 → down to 3 (pre-registered reading)** |
+| 3 | R-2026-12-12-TLTSKIP7 (TLT except the first 7 trading days of the month) | conditional-edge | Round 5: Sharpe 0.65 vs IEF 0.32 (TLT 0.23), conf 98.4%, t 3.12, DSR 0.911 at 15 trials, held-out win, 4/4 variants; beats TLT itself at 99.9% with a −22% vs −48% worst drop; +0.085 book Sharpe at 10% (corr 0.26). **Caveat: only since 2009** (FRED 10-year yields 1962-2002 show the opposite sign) — the monthly 2nd-week auction cycle |
 | 3 | R-2026-11-07-HYTREND (high-yield 200-day trend) | conditional-edge, risk-reducer | Red team: the PASS was stale mutual-fund prices; on HYG it is a modest crash cutter (−14% vs −18%) |
 | 3 | L-2026-11-07-CORRSWITCH (risk parity 2× cut to 1× when stock-bond corr > 0) | conditional-edge, risk-reducer | +12.6%/yr vs +7.7%, worst drop −39% vs −55%; held-out lagged |
 | 3 | R-2026-11-07-GPROF, R-2026-11-07-XSMOMSF (gross profitability; momentum — honest data) | conditional-edge | Beat SPY on survivorship-free data but are the known factors (no alpha); correlate 0.78 with each other |
@@ -347,6 +348,27 @@ Sharadar (survivorship-free + point-in-time) is connected. Retested
     is intraday pre-fix, and closes catch the reversal. A reversed rule is a
     new, vault-only hypothesis. (f) BTC10 on a 5–15% band: same Sharpe with
     18 trades in 10 years — operations, not edge.
+41. **League round 5 (2026-12-12): 3 trials, all FAIL; no vault, no points.**
+    (a) **Treasury calendar, auction era:** TLT skipping the first 7 trading
+    days of each month (TLTSKIP7) doubled IEF's Sharpe (0.65 vs 0.32, conf
+    98.4%, t 3.12) and beat TLT itself at 99.9% — but an independent check on
+    FRED 10-year yields shows the pattern only since 2009 (1962-2002 opposite
+    sign), when the 3/10/30-year auctions became a monthly 2nd-week cycle.
+    A practitioner calendar can be real and regime-bound: always test it on a
+    pre-ETF series before trusting the ETF era. (b) **The diversification
+    return is arithmetic, not alpha** (DIVRET): +1.8%/yr over the average
+    commodity, exactly ½ the variance gap, yet rebalancing LOST 0.34%/yr to
+    buy-and-hold and the whole beat vs DBC was the 40% gold/silver weight.
+    (c) **A reversed rule is not the mirror of the failed one** (FIXREV):
+    costs push the losing sign further (t −3.89) and the winning sign back
+    (t +1.92), and a long-short event study (19bp) overstates a one-leg trade
+    (10.8bp) by ~2x — the in-sample-chosen sign still failed in development,
+    so the family closed without opening the vault. (d) **SG&A-cost factors
+    do not replicate on large caps** (OPLEV −0.8%/yr 2000-08, after ORGCAP):
+    R&D is the only intangible channel with alpha in our data. (e) STKBOOK
+    ex 2000-03 keeps +2.5%/yr over SPY but its factor alpha is t 1.88 →
+    potential 3. (f) Harness gap: `evaluate_allocation` has no vault switch
+    (scripts must truncate prices themselves) — reported, not fixed.
 7. **From the options lab** (RETIRED.md): tight condors die in chop; wide
    unprotected put wings are crash bets (PBW); the negative-GEX regime is the
    lab's strongest measured filter (MNG promoted 2026-11-07).
@@ -370,7 +392,8 @@ Sharadar (survivorship-free + point-in-time) is connected. Retested
 | done 2026-11-21 (league round 2) | REBALFR (PASS → red team → vault FAIL), EOMCREDIT, TIPSSEAS; CORRMOMSGL; SPINOFF; QQQBTCBRK, QQQBTCOOS, BTCDVMP; ORGCAP and FXTSMOM not run (replication failed); 9 Options journal studies | All FAIL except LOCKOUTOOS (survives with caveats); FAIRMEIC withdrawn (data error). Queue note: CMDSKEW ag-only and CMDBAB were already run 2026-11-11 |
 | done 2026-11-28 (league round 3) | EAPANN, EAPQTR; FFDEF; CURVESPREAD, CCYDEMAND; FOMCDOL; SLEEVEBEST8 (BTCSEASON replicated); Options JOURNALQA, MPMREVIEW, FLYREVIEW (MEIC20GATE not ready until 15 sessions); CPFACTOR not run (replication) | All FAIL; no near-miss. Queue note: CMDTURN and DUALMOMDB already failed in round 1; INTANGMAGIC dropped (INTANGVAL failed) |
 | done 2026-12-05 (league round 4) | Options MEIC20GATE (judged 12-03, FAIL tail rule), JOURNALQA2; STKBOOKEW; VTBOND; CMDVMP; FIXHEDGE; SLEEVEBAND | All FAIL; no near-miss; Options +3 (red team on STKBOOKEW). Queue note: the 2026-11-11 queue was stale — MBSVOL and RNDQUAL had already run 2026-11-14 |
-| **December queues (rebuilt 2026-12-05)** | **Options:** MIISCONFIRM (15 sessions from 12-07, ~12-28), MPMREVIEW at 45 sessions, FLYREVIEW at 60, OCB 40-trade checkpoint, JOURNALQA monthly (widen Q5 to +-0.011). **Stocks:** STKBOOK ex-2000-03 robustness (descriptive, 0 trials) then OPLEV / ABNCAPEX as lab sleeves on PIT data. **Bonds:** TLTSKIP7 (cousin of EOMTSY — run only as a calendar-sleeve add), SAHMDUR (vault-only: too few events). **Commodities:** DIVRET (Erb-Harvey rebalancing return; replicate first), GASRVP (needs a sourced number). **FX:** FIXREV — the reversed fix rule, pre-registered, family fx-fix-hedge, vault-only; QENDUSD stays parked (effect lives in swaps). **Crypto:** nothing scores >= 60 that is not a sleeve-timing variant (themes 22/26); spend 0-1 tests | Pick from here first |
+| done 2026-12-12 (league round 5) | STKBOOKX (descriptive); OPLEV not run (replication); TLTSKIP7; DIVRET (red team broke it); FIXREV (dev FAIL, family closed); Options 0 (nothing ready); Crypto 0 | All FAIL; no near-miss at potential >= 4; no points. TLTSKIP7 shortlisted at 3 (auction era only); STKBOOK 4 -> 3 |
+| **December queues (rebuilt 2026-12-05)** | **Options:** MIISCONFIRM (15 sessions from 12-07, ~12-28), MPMREVIEW at 45 sessions, FLYREVIEW at 60, OCB 40-trade checkpoint, JOURNALQA monthly (widen Q5 to +-0.011). **Stocks:** ~~STKBOOKX~~, ~~OPLEV~~ (done 12-12: STKBOOK -> 3, OPLEV did not replicate); next ABNCAPEX (expected CMA; replicate first). **Bonds:** ~~TLTSKIP7~~ (done 12-12: near-miss, post-2009 only); next: AUCTIONLS only if restricted to the 2009+ monthly-auction era AND pre-registered as vault-only; SAHMDUR (vault-only: too few events). **Commodities:** ~~DIVRET~~ (done 12-12: broken, it is gold weight); next GOLDREALS (73, lab, FRED DFII10 with a 1-day lag), GASRVP (needs a sourced number). **FX:** ~~FIXREV~~ (done 12-12: dev FAIL, family closed); QENDUSD stays parked (effect lives in swaps); next: nothing >= 60 queued — source new crisis-sleeve/diversifier ideas (theme 31). **Crypto:** nothing scores >= 60 that is not a sleeve-timing variant (themes 22/26); spend 0-1 tests | Pick from here first |
 | queued by desks (2026-11-11) | FFDEF, MBSVOL (bonds); CMDTURN, DUALMOMDB, CMDASYM (cmd); BTCDVMP, BTCBEST8 (crypto); RNDQUAL, INTANGMAGIC (stocks) | Lower priority if the owner approves the research reset |
 | queued by desks (older) | VTCREDIT, FFTERM, BONDCARRYX (bonds); CMDBAB, CCYVOLTGT, CMDSKEW ag-only (cmd); BTCVMP, BTCTOM, I-2026-11-07-BTCSLEEVE static control, RPCRYPTO, QQQBTCBRK (crypto); RNDREV (stocks); DOLCARRY, VIXCARRY, GOODCARRY, HEDGECARRY (FX — FRED now reachable, default Python user-agent; OECD rates lag ~2 months; NFCI is revised — look-ahead) | Next scripts |
 | harness fixes (new 2026-11-10) | `=X` start-of-day dating; short-leg T-bill sign in simulate(); financing-spread option | Owner's call — reported in the digest |
@@ -388,6 +411,7 @@ Sharadar (survivorship-free + point-in-time) is connected. Retested
   drop −2.7% (the 20-series book stays at 1.56). Only FOMCMOVE adds (+0.05).
 - **Correction 2026-11-10:** without the two mis-dated FOMC dollar series and with HAVENVOL corrected, the book is 28 series, **Sharpe 1.27**, 3.2%/yr at 2.5% vol, worst drop −4.4%. Best adds at 10%: RND (+0.09), SLEEVETREND (+0.06, BTC exposure), CBOP (+0.04).
 - **Update 2026-12-05 (portfolio desk):** book = the 61 saved series covering 2008-01..2024-10 (vault series excluded), inverse-vol: **Sharpe 1.53, 4.0%/yr at 2.6% vol, worst drop −3.2%** (2007-12..2024-10). Adds at 10%: none this round — STKBOOKEW −0.21 (corr 0.69), VTBOND −0.09 (corr 0.14), SLEEVEBAND −0.11 (corr 0.64, 2014-24 window; static BTC10 −0.12).
+- **Update 2026-12-12 (portfolio desk):** book = 63 saved series 2008-01..2024-10 (vault and this round's candidates excluded): **Sharpe 1.505, 3.97%/yr at 2.61% vol, worst drop −3.3%**. Adds at 10%: TLTSKIP7 +0.085 (corr 0.26); FIXREV +0.078 (corr −0.01) NOT counted — in-sample sign, series moved to series_withdrawn/; DIVRET −0.46 (corr 0.60).
 - **Still to do:** rebuild the older shortlist's series (DD-TREND, VTSPYL, HFEA, RPARL…) so they join the book.
 
 Each runs under the vault and automatic trial counting (RESEARCH.md §2b).

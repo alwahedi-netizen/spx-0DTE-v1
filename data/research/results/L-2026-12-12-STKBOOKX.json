@@ -1,0 +1,66 @@
+{
+ "idea": "L-2026-12-12-STKBOOKX",
+ "descriptive": true,
+ "trials": 0,
+ "source_series": "L-2026-11-14-STKBOOK",
+ "window": [
+  "2003-07",
+  "2024-10",
+  256
+ ],
+ "active_vs_spy_ann": 0.0253,
+ "active_t": 2.81,
+ "half1": {
+  "months": [
+   "2003-07",
+   "2014-02"
+  ],
+  "active_ann": 0.0298,
+  "t": 2.26
+ },
+ "half2": {
+  "months": [
+   "2014-03",
+   "2024-10"
+  ],
+  "active_ann": 0.0208,
+  "t": 1.69
+ },
+ "ff5mom_alpha_ann": 0.0155,
+ "ff5mom_alpha_t": 1.88,
+ "ff5mom_loadings": {
+  "Mkt-RF": 1.02,
+  "SMB": 0.1,
+  "HML": -0.1,
+  "RMW": 0.1,
+  "CMA": 0.11,
+  "Mom": -0.05
+ },
+ "with_rsp_minus_spy": {
+  "months": 256,
+  "alpha_ann": 0.0152,
+  "alpha_t": 1.85,
+  "ew_loading": 0.21,
+  "ew_t": 2.54
+ },
+ "blocks_5y": {
+  "2003-07..2008-06": {
+   "active_ann": 0.0217,
+   "t": 1.05
+  },
+  "2008-07..2013-06": {
+   "active_ann": 0.0376,
+   "t": 2.0
+  },
+  "2013-07..2018-06": {
+   "active_ann": 0.0282,
+   "t": 1.72
+  },
+  "2018-07..2023-06": {
+   "active_ann": 0.0205,
+   "t": 1.1
+  }
+ },
+ "reading": "potential drops to 3",
+ "verdict": "DESCRIPTIVE"
+}

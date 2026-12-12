@@ -1,0 +1,17 @@
+{
+ "idea": "R-2026-12-12-OPLEV",
+ "verdict": "NOT RUN",
+ "reason": "harness/data suspect: replication gate failed",
+ "replication": {
+  "window": [
+   "2000-07-03",
+   "2008-12-31"
+  ],
+  "spread_ann": -0.0083,
+  "t": -0.22,
+  "required": 0.0306,
+  "replicated": false
+ },
+ "trials": 0,
+ "family": "operating-leverage"
+}
