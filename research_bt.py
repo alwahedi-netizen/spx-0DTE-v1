@@ -812,15 +812,27 @@ def calendar_years(rets, bret, dates):
 
 def evaluate_allocation(idea_id, weights_fn, symbols, bench, start="1986-01-01",
                         cost_bps=5.0, trials=1, notes="", fetch=None, save=True,
-                        fin_spread=0.0):
+                        fin_spread=0.0, vault=False, family=None):
     """Allocation-track verdict: PASS when rolling 10-year AND 20-year windows
     both pass; PROMISING when 10-year passes but 20-year history is too short;
     FAIL otherwise. A window horizon passes when the idea beats the benchmark
     in enough windows, the median window beats it, and the latest window
     beats it. Window share bars: 60% for 10 years, 70% for 20 years
-    (ALLOC_WIN_SHARE). The worst calendar year is reported for the owner."""
+    (ALLOC_WIN_SHARE). The worst calendar year is reported for the owner.
+
+    VAULT (owner 4A, 2026-12-13): like evaluate(), development runs never see
+    data from VAULT_FROM on; vault=True runs the one-time full-history exam
+    for the idea family (a second attempt raises VaultUsedError)."""
+    family = family or idea_id
+    if vault:
+        vlog = _jload("vault_log.json", {})
+        if family in vlog:
+            raise VaultUsedError(f"{family} already took its vault test on {vlog[family]}")
     syms = sorted(set(symbols) | {bench})
     dates, px = prices(syms, start, fetch)
+    if not vault:                              # development never sees the vault
+        keep = sum(1 for d in dates if d < VAULT_FROM)
+        dates, px = dates[:keep], {k: v[:keep] for k, v in px.items()}
     global PPY
     PPY = periods_per_year(dates)
     rf = tbill(dates, fetch)
@@ -848,11 +860,17 @@ def evaluate_allocation(idea_id, weights_fn, symbols, bench, start="1986-01-01",
         "years_beating_bench": f"{sum(1 for a, b in years.values() if a > b)}/{len(years)}",
         "worst_year": [worst_y] + years[worst_y],
         "h10": h10, "h20": h20, "calendar_years": years, "verdict": verdict,
+        "family": family, "vault": ("VAULT TEST (full history, one-time)" if vault
+                                    else f"sealed from {VAULT_FROM}"),
     }
     cut = int(len(rets) * (1 - OOS_FRAC))
     out.update(oos_from=dates[cut + 1], oos_idea_sharpe=round(sharpe(rets[cut:], rf1[cut:]), 3),
                oos_bench_sharpe=round(sharpe(bret[cut:], rf1[cut:]), 3))
     if save:
+        if vault:
+            vlog = _jload("vault_log.json", {})
+            vlog[family] = out["run"]
+            _jsave("vault_log.json", vlog)
         RESULTS.mkdir(parents=True, exist_ok=True)
         (RESULTS / f"{idea_id}.json").write_text(json.dumps(out, indent=1))
     return out

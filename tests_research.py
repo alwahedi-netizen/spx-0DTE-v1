@@ -215,6 +215,20 @@ try:
 except rb.VaultUsedError:
     pass
 ok("the vault opens exactly once per idea family")
+da = rb.evaluate_allocation("T-ALLOC-VDEV", lambda i, d, p: {"BETTER": 1.0}, ["BETTER"], "BEN",
+                            start="1990-01-01", fetch=fetch, save=False)
+assert da["period"][1] < rb.VAULT_FROM and da["vault"].startswith("sealed")
+va = rb.evaluate_allocation("T-ALLOC-VEXAM", lambda i, d, p: {"BETTER": 1.0}, ["BETTER"], "BEN",
+                            start="1990-01-01", fetch=fetch, save=True, family="FAM-ALLOC", vault=True)
+assert va["period"][1] >= rb.VAULT_FROM and va["vault"].startswith("VAULT TEST")
+try:
+    rb.evaluate_allocation("T-ALLOC-VAGAIN", lambda i, d, p: {"BETTER": 1.0}, ["BETTER"], "BEN",
+                           start="1990-01-01", fetch=fetch, save=True, family="FAM-ALLOC", vault=True)
+    raise AssertionError("second allocation vault test allowed")
+except rb.VaultUsedError:
+    pass
+(rb.RESULTS / "T-ALLOC-VEXAM.json").unlink(missing_ok=True)
+ok("allocation tests are sealed too, and open the vault once per family")
 rb.VAULT_FROM = old_vault
 for n in ("trials.json", "vault_log.json"):
     (rb.RESULTS / n).unlink(missing_ok=True)
