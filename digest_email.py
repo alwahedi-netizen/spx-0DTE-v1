@@ -21,7 +21,7 @@ Schema
        {"type": "para", "text"},
        {"type": "bullets", "items": [text, ...]},
        {"type": "table", "columns": [...], "align": ["l","r",...],
-        "rows": [[cell, ...]]},            # cell = text or {"text", "tone"}
+        "rows": [[cell, ...]], "scroll": false},  # scroll: wide table scrolls sideways            # cell = text or {"text", "tone"}
        {"type": "callout", "tone": "info|warn|good", "text"}]}],
    "links": [{"label", "url"}]}
 Text supports **bold**. Tones: pos (green), neg (red), muted (grey),
@@ -86,6 +86,14 @@ def _block(b):
             f'letter-spacing:.04em;text-transform:uppercase;color:{MUTED};font-weight:600">{_t(c)}</th>'
             for c, a in zip(b["columns"], al))
         rows = "".join("<tr>" + "".join(_cell(c, a) for c, a in zip(r, al)) + "</tr>" for r in b["rows"])
+        if b.get("scroll"):   # wide table: scrolls sideways on a phone instead of widening the email
+            head = head.replace("padding:6px;", "padding:6px 3px;").replace("text-transform:uppercase", "text-transform:none").replace("letter-spacing:.04em", "letter-spacing:0")
+            rows = rows.replace("padding:8px 6px", "padding:7px 3px").replace("font-size:13px", "font-size:12px")
+            return (f'<div style="overflow-x:auto;-webkit-overflow-scrolling:touch;width:0;min-width:100%;margin:0 0 12px">'
+                    f'<table role="presentation" cellspacing="0" cellpadding="0" '
+                    f'style="border-collapse:collapse;white-space:nowrap">'
+                    f'<tr>{head.replace('<th style="', '<th style="white-space:normal;vertical-align:bottom;')}</tr>'
+                    f'{rows}</table></div>')
         return (f'<table role="presentation" width="100%" cellspacing="0" cellpadding="0" '
                 f'style="border-collapse:collapse;margin:0 0 12px">'
                 f'<tr>{head}</tr>{rows}</table>')
