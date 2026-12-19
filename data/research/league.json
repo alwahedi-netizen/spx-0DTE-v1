@@ -354,6 +354,98 @@
     "evaluate_allocation has no vault switch: allocation-track runs read vault data unless the script truncates prices (DIVRET did). Owner's call whether to add vault= to evaluate_allocation"
    ],
    "notes": "Second December round. 3 trials in all (budgets 10/10/10/10/5/8), 0 descriptive/replication-gated runs counted. No harness PASS, no vault, no near-miss at potential >= 4, no points. Best result: TLTSKIP7 (bonds), an auction-era (2009+) Treasury calendar effect that adds +0.085 to the book."
+  },
+  {
+   "date": "2026-12-19",
+   "season": "2026-12",
+   "budgets": {
+    "options": 10,
+    "stocks": 10,
+    "bonds": 10,
+    "commodities": 10,
+    "fx": 5,
+    "crypto": 8
+   },
+   "tests": {
+    "options": 0,
+    "stocks": 0,
+    "bonds": 0,
+    "commodities": 2,
+    "fx": 0,
+    "crypto": 0
+   },
+   "tests_detail": {
+    "options": [
+     "none ready (counts through 12-18: MIISCONFIRM 9/15 MEIC sessions from 12-07, judged in the first January round; MPMREVIEW 44/45 - ready for 12-26; FLYREVIEW 52/60 usable sessions (round 5's 48 likely counted the 11-27 half day); OCB 19/40 trades; JOURNALQA in January). MIISL (MIIS+MIIL) scored 35, not proposed"
+    ],
+    "stocks": [
+     "R-2026-12-19-ABNCAPEX (NOT RUN: replication gate failed on 2001-06..2011-06, EW spread +0.56%/yr t 0.2 vs >= +1.01%; no overlap with the source's 1973-96 sample; 0 trials)",
+     "R-2026-12-19-ABNCAPEXFCF (not run: gated on ABNCAPEX)"
+    ],
+    "bonds": [
+     "R-2026-12-19-AUCTIONLS (NOT RUN: era gate failed, IEF spread +8.3bp/cycle t 0.9 vs >= 13bp, negative after costs; vault-only idea, no vault request; family vault stays reserved)"
+    ],
+    "commodities": [
+     "L-2026-12-19-GOLDREALS (FAIL: replicated corr -0.845; Sharpe 0.39 vs GLD 0.49, conf 28.8%, DSR 0.0005 at 21 trials)",
+     "R-2026-12-19-GASRVP (FAIL: replicated 35.6% retail rise; Sharpe 0.44 vs UGA 0.19, conf 88.2%, DSR 0.23, held-out 0.28 vs 0.49, worst drop -71%)"
+    ],
+    "fx": [
+     "none (nothing >= 60; older queue already run 2026-11-11; 4 new crisis-sleeve sources scored 38-55)"
+    ],
+    "crypto": [
+     "none (11 ideas reviewed, none >= 60 that is not a sleeve-timing variant)"
+    ]
+   },
+   "pending": [
+    "O-2026-12-04-MIISCONFIRM (9 of 15 sessions; ~12-29/12-30)",
+    "MPMREVIEW at 45 sessions (44; ready 12-26)",
+    "FLYREVIEW at 60 (52)",
+    "OCB 40-trade checkpoint (19)"
+   ],
+   "red_team": {
+    "options_on_stocks": "nothing to red-team (ABNCAPEX not run, 0 trials)",
+    "stocks_on_bonds": "nothing to red-team (AUCTIONLS not run)",
+    "bonds_on_commodities": "lead check of GASRVP (best result, FAIL): replication and timing lines in order; the raw-Sharpe beat vs UGA reflects UGA's roll drag, not an edge - no error",
+    "commodities_on_fx": "nothing to red-team (0 FX tests)",
+    "fx_on_crypto": "nothing to red-team (0 crypto tests)",
+    "crypto_on_options": "readiness counts checked; no P&L read in the MIISCONFIRM window"
+   },
+   "harness_pass": 0,
+   "vault_tests": 0,
+   "near_misses": [],
+   "errors_caught": 0,
+   "portfolio_desk": {
+    "book": "unchanged: 63 saved series 2008-01..2024-10, inverse-vol Sharpe 1.505, 3.97%/yr at 2.61% vol, worst drop -3.3%; no survivor or near-miss this round to add"
+   },
+   "table": {
+    "options": 3,
+    "stocks": 0,
+    "bonds": 0,
+    "commodities": 0,
+    "fx": 0,
+    "crypto": 0
+   },
+   "points_awarded": {
+    "options": 0,
+    "stocks": 0,
+    "bonds": 0,
+    "commodities": 0,
+    "fx": 0,
+    "crypto": 0
+   },
+   "points_why": {
+    "options": "0: no study ready",
+    "stocks": "0: ABNCAPEX did not replicate (no trial)",
+    "bonds": "0: AUCTIONLS failed its era gate (no trial)",
+    "commodities": "0: GOLDREALS and GASRVP both FAIL",
+    "fx": "0: no test",
+    "crypto": "0: no test"
+   },
+   "harness_notes": [
+    "FRED now returns 403 to the default Python user-agent (intermittent): older fred() helpers may fail on rerun; new scripts use a generic agent and Treasury fallbacks",
+    "Treasury auction calendar (FiscalData) in the cache stops at 2026-10-22"
+   ],
+   "notes": "Third December round. 2 trials in all (budgets 10/10/10/10/5/8). Both replication-gated stock/bond ideas stopped at the gate (0 trials). No harness PASS, no vault, no near-miss, no points. Teams report empty queues: research needs new data more than new tests."
   }
  ],
  "budget_note": "owner 2026-11-11: multiply by 5 (was 4/2/2/2/1/1); month-end minimum 5. December 2026 (from 2026-12-05): options 10 (last, -50%), stocks 10, bonds 10, commodities 10, fx 5, crypto 8 (leader, +50% rounded up)",

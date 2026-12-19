@@ -1,0 +1,21 @@
+{
+ "idea": "R-2026-12-19-ABNCAPEX",
+ "verdict": "NOT RUN",
+ "reason": "replication gate failed: harness/data suspect OR decayed (no overlap with 1973-96)",
+ "replication": {
+  "window": [
+   "2001-07-02",
+   "2011-06-30"
+  ],
+  "ew_spread_ann": 0.0056,
+  "ew_t": 0.2,
+  "vw_spread_ann": 0.0017,
+  "vw_t": 0.05,
+  "required_ew": 0.0101,
+  "required_vw": "> 0",
+  "replicated": false,
+  "note": "nearest well-covered window; the source ends 1996-06, our 4-year ARY coverage starts 2001 (no overlap)"
+ },
+ "trials": 0,
+ "family": "abnormal-capex"
+}

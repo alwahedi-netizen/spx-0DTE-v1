@@ -1,0 +1,336 @@
+{
+ "idea": "R-2026-12-19-GASRVP",
+ "run": "2026-12-19T03:33:16+00:00",
+ "period": [
+  "2008-03-03",
+  "2024-10-31"
+ ],
+ "bench": "UGA",
+ "cost_bps": 5.0,
+ "fin_spread": 0.0,
+ "trials": 5,
+ "notes": "UGA from the close of the first trading day of February to the last close before Memorial Day, else T-bills; bench UGA; 5bp; variants start Jan1/Mar 2nd Fri, end May15/May31; family cmd-gasoline-seasonal trials 5; EIA 2013-04-22 headline 36% low-to-high (retail); replication {\"years\": [2003, 2012], \"mean_low_to_high\": 0.3555, \"published\": 0.36, \"gate\": \"[0.25, 0.47]\", \"replicated\": true}",
+ "idea_cagr": 0.0892,
+ "bench_cagr": 0.0131,
+ "idea_sharpe": 0.443,
+ "bench_sharpe": 0.19,
+ "idea_maxdd": -0.7123,
+ "bench_maxdd": -0.8659,
+ "turnover_per_year": 2.04,
+ "periods_per_year": 252,
+ "confidence": 0.882,
+ "oos_from": "2019-10-31",
+ "oos_idea_sharpe": 0.283,
+ "oos_bench_sharpe": 0.489,
+ "oos_idea_cagr": 0.0632,
+ "verdict": "FAIL",
+ "asset_class": "commodities",
+ "deflated_sharpe": 0.2269,
+ "active_t": 0.44,
+ "sharpe_2x_costs": 0.438,
+ "robust_share": 1.0,
+ "variants": 4,
+ "factor_alpha": null,
+ "gates": {
+  "deflated_sharpe": "FAIL",
+  "t_stat_3": "FAIL",
+  "double_costs": "ok",
+  "robustness": "ok",
+  "factor_alpha": "n/a"
+ },
+ "traits": {
+  "corr_to_bench": 0.62,
+  "dd_cut": 0.18,
+  "sharpe_ratio_vs_bench": 2.33,
+  "active_sharpe_first_half": 0.5,
+  "active_sharpe_second_half": -0.31,
+  "active_sharpe_bench_uptrend": 0.07,
+  "active_sharpe_bench_downtrend": 0.04,
+  "best_5y_active_sharpe": 0.79,
+  "worst_5y_active_sharpe": -0.7,
+  "building_blocks": [
+   "conditional-edge"
+  ],
+  "potential_suggested": 2
+ },
+ "data_source": "yahoo",
+ "survivorship_free": false,
+ "family": "cmd-gasoline-seasonal",
+ "vault": "sealed from 2024-11-01",
+ "replication": {
+  "years": [
+   2003,
+   2012
+  ],
+  "mean_low_to_high": 0.3555,
+  "published": 0.36,
+  "gate": "[0.25, 0.47]",
+  "replicated": true,
+  "by_year": {
+   "2003": {
+    "low": [
+     "2002-12-09",
+     1.36
+    ],
+    "high": [
+     "2003-03-17",
+     1.728
+    ],
+    "rise": 0.2706
+   },
+   "2004": {
+    "low": [
+     "2003-12-15",
+     1.465
+    ],
+    "high": [
+     "2004-05-24",
+     2.064
+    ],
+    "rise": 0.4089
+   },
+   "2005": {
+    "low": [
+     "2005-01-03",
+     1.778
+    ],
+    "high": [
+     "2005-04-11",
+     2.28
+    ],
+    "rise": 0.2823
+   },
+   "2006": {
+    "low": [
+     "2005-12-05",
+     2.147
+    ],
+    "high": [
+     "2006-05-15",
+     2.947
+    ],
+    "rise": 0.3726
+   },
+   "2007": {
+    "low": [
+     "2007-01-22",
+     2.165
+    ],
+    "high": [
+     "2007-05-21",
+     3.218
+    ],
+    "rise": 0.4864
+   },
+   "2008": {
+    "low": [
+     "2008-02-11",
+     2.96
+    ],
+    "high": [
+     "2008-06-30",
+     4.095
+    ],
+    "rise": 0.3834
+   },
+   "2009": {
+    "low": [
+     "2008-12-29",
+     1.613
+    ],
+    "high": [
+     "2009-06-22",
+     2.691
+    ],
+    "rise": 0.6683
+   },
+   "2010": {
+    "low": [
+     "2009-12-21",
+     2.589
+    ],
+    "high": [
+     "2010-05-10",
+     2.905
+    ],
+    "rise": 0.1221
+   },
+   "2011": {
+    "low": [
+     "2010-12-06",
+     2.958
+    ],
+    "high": [
+     "2011-05-09",
+     3.965
+    ],
+    "rise": 0.3404
+   },
+   "2012": {
+    "low": [
+     "2011-12-19",
+     3.229
+    ],
+    "high": [
+     "2012-04-02",
+     3.941
+    ],
+    "rise": 0.2205
+   }
+  }
+ },
+ "controls_earnable_share": {
+  "years": 16,
+  "share_beating_tbills": 0.688,
+  "mean_uga_window": 0.093,
+  "mean_retail_window": 0.1481,
+  "earnable_share": 0.628,
+  "learning_criterion_met": true,
+  "by_year": {
+   "2009": {
+    "window": [
+     "2009-02-02",
+     "2009-05-22"
+    ],
+    "uga": 0.4241,
+    "tbill": 0.0006,
+    "retail": 0.2204
+   },
+   "2010": {
+    "window": [
+     "2010-02-01",
+     "2010-05-28"
+    ],
+    "uga": -0.0292,
+    "tbill": 0.0004,
+    "retail": 0.047
+   },
+   "2011": {
+    "window": [
+     "2011-02-01",
+     "2011-05-27"
+    ],
+    "uga": 0.1625,
+    "tbill": 0.0002,
+    "retail": 0.2412
+   },
+   "2012": {
+    "window": [
+     "2012-02-01",
+     "2012-05-25"
+    ],
+    "uga": -0.0268,
+    "tbill": 0.0003,
+    "retail": 0.0803
+   },
+   "2013": {
+    "window": [
+     "2013-02-01",
+     "2013-05-24"
+    ],
+    "uga": -0.1219,
+    "tbill": 0.0002,
+    "retail": 0.0941
+   },
+   "2014": {
+    "window": [
+     "2014-02-03",
+     "2014-05-23"
+    ],
+    "uga": 0.1034,
+    "tbill": 0.0001,
+    "retail": 0.1133
+   },
+   "2015": {
+    "window": [
+     "2015-02-02",
+     "2015-05-22"
+    ],
+    "uga": 0.1604,
+    "tbill": 0.0,
+    "retail": 0.3269
+   },
+   "2016": {
+    "window": [
+     "2016-02-01",
+     "2016-05-27"
+    ],
+    "uga": 0.176,
+    "tbill": 0.0008,
+    "retail": 0.2623
+   },
+   "2017": {
+    "window": [
+     "2017-02-01",
+     "2017-05-26"
+    ],
+    "uga": -0.1097,
+    "tbill": 0.0023,
+    "retail": 0.0449
+   },
+   "2018": {
+    "window": [
+     "2018-02-01",
+     "2018-05-25"
+    ],
+    "uga": 0.0258,
+    "tbill": 0.0054,
+    "retail": 0.1212
+   },
+   "2019": {
+    "window": [
+     "2019-02-01",
+     "2019-05-24"
+    ],
+    "uga": 0.248,
+    "tbill": 0.0074,
+    "retail": 0.2642
+   },
+   "2020": {
+    "window": [
+     "2020-02-03",
+     "2020-05-22"
+    ],
+    "uga": -0.4028,
+    "tbill": 0.0014,
+    "retail": -0.235
+   },
+   "2021": {
+    "window": [
+     "2021-02-01",
+     "2021-05-28"
+    ],
+    "uga": 0.2524,
+    "tbill": 0.0001,
+    "retail": 0.2536
+   },
+   "2022": {
+    "window": [
+     "2022-02-01",
+     "2022-05-27"
+    ],
+    "uga": 0.5333,
+    "tbill": 0.0019,
+    "retail": 0.3637
+   },
+   "2023": {
+    "window": [
+     "2023-02-01",
+     "2023-05-26"
+    ],
+    "uga": 0.0367,
+    "tbill": 0.0154,
+    "retail": 0.0129
+   },
+   "2024": {
+    "window": [
+     "2024-02-01",
+     "2024-05-24"
+    ],
+    "uga": 0.0561,
+    "tbill": 0.0165,
+    "retail": 0.158
+   }
+  }
+ }
+}
