@@ -9209,3 +9209,17 @@
 [2026-12-18T15:57:58-05:00] 2026-12-18-MIIS-13:00-CALL too late to close — leaving to settlement
 [2026-12-18T15:57:58-05:00] 2026-12-18-MIIS-13:30-CALL too late to close — leaving to settlement
 [2026-12-18T15:57:58-05:00] 2026-12-18-MIIS-14:00-CALL too late to close — leaving to settlement
+[2026-12-18T15:59:58-05:00] 2026-12-18-MIIS-12:00-PUT too late to close — leaving to settlement
+[2026-12-18T15:59:58-05:00] 2026-12-18-MIIS-13:00-PUT too late to close — leaving to settlement
+[2026-12-18T15:59:58-05:00] 2026-12-18-MIIS-13:30-PUT too late to close — leaving to settlement
+[2026-12-18T15:59:58-05:00] 2026-12-18-MIIS-14:00-PUT too late to close — leaving to settlement
+[2026-12-18T15:59:58-05:00] 2026-12-18-MIIS-14:30-PUT too late to close — leaving to settlement
+[2026-12-18T16:05:29-05:00] 2026-12-18-MIIS-14:30-CALL EXPIRED (cash settle +0.00) pnl +213
+[2026-12-18T16:07:29-05:00] 2026-12-18-MIIS-12:00-PUT settled at intrinsic +0.00 pnl +153
+[2026-12-18T16:07:29-05:00] 2026-12-18-MIIS-13:00-PUT settled at intrinsic +0.00 pnl +173
+[2026-12-18T16:07:29-05:00] 2026-12-18-MIIS-13:00-CALL settled at intrinsic +0.00 pnl +168
+[2026-12-18T16:07:29-05:00] 2026-12-18-MIIS-13:30-PUT settled at intrinsic +0.00 pnl +158
+[2026-12-18T16:07:29-05:00] 2026-12-18-MIIS-13:30-CALL settled at intrinsic +0.00 pnl +163
+[2026-12-18T16:07:29-05:00] 2026-12-18-MIIS-14:00-PUT settled at intrinsic +0.00 pnl +193
+[2026-12-18T16:07:29-05:00] 2026-12-18-MIIS-14:00-CALL settled at intrinsic +0.00 pnl +173
+[2026-12-18T16:07:29-05:00] 2026-12-18-MIIS-14:30-PUT settled at intrinsic +0.00 pnl +158
