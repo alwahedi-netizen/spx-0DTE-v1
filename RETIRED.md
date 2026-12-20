@@ -96,6 +96,43 @@ trade history of every retired strategy remains in `data/paper/*.csv`
   re-propose one-sided MEIC variants without a regime gate tested in a
   down tape.
 
+## MIIW, MIIF, MIIE, MIIL — four MEIC 2.0 variants (afternoon condor ladders)
+- **Live in lab:** 2026-11-12 → 2026-12-18 (retired by owner, decision 12A,
+  2026-12-20). Each lane changed exactly one thing versus MEIC, on its own
+  USD 5,000 budget, 1 contract.
+- **Final records (paper, 25 sessions each):**
+  - MIIW (50-point wings): 292 trades, **+$2,343**, PF 1.09, 61% of trades
+    won, 44% of days up, max drawdown −$2,604.
+  - MIIL (same-side lockout after a stop): 169 trades, **+$2,250**, PF 1.16,
+    62% of trades won, 52% of days up, max drawdown −$1,226.
+  - MIIE (earlier slots, 11:00–13:30): 296 trades, **−$377**, PF 0.99,
+    58% of trades won, max drawdown −$2,916.
+  - MIIF (lower credit, 1.00 target / 0.80 minimum): 292 trades, **−$1,066**,
+    PF 0.94, 60% of trades won, max drawdown −$2,213.
+- **Why they died:** none reached a profit factor of 1.2 over five weeks;
+  the two positive lanes made less than MIIS (+$5,720) in the same window
+  with the same mechanics. Running near-copies in parallel was named in
+  the 2026-12-20 research review as one reason nothing got decided.
+- **Survivor:** MIIS (looser 1.5x stop) continues to the end of its
+  Schwab dry-run test (about 2026-12-29/30).
+- **Lesson recorded:** one-knob variants of a strategy that is itself
+  near break-even cost attention without producing a decision. Test a
+  variant only with a written reason it should change the result, and on
+  history first.
+
+## FLYR — reload fly (re-centred ATM butterfly after a take-profit)
+- **Live in lab:** 2026-09-22 → 2026-12-18 (retired by owner, decision 12A,
+  2026-12-20). Also traded with real money and as a dry run (FLYR1).
+- **Final record (paper):** 21 sessions / 44 flies, **−$1,397.50**, PF 0.85,
+  75% of flies won, 48% of days up, max drawdown −$2,912. Real money:
+  **−$829.16**. Dry run (FLYR1): +$240.56.
+- **Why it died:** three of four reloads won, but the losers were larger
+  than the winners (PF 0.85), and it lost money both on paper and with
+  real money. FLY itself (+$803, 53 sessions) continues.
+- **Lesson recorded:** "add again after a win" is not an edge by itself;
+  a reload rule needs its own reason (for example, a measured late-day pin
+  effect) and a history test before paper.
+
 ---
 
 *Registry created 2026-09-29. Successors added the same day: MNG (MEIC

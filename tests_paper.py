@@ -248,8 +248,9 @@ def test_fly_late():
 def test_flyr():
     print("FLYR reload fly")
     cfg = pe.load_config(path="/nonexistent")
-    assert cfg["flyr"]["enabled"] and cfg["flyr"]["max_reloads"] == 2
-    ok("enabled in defaults, 2 reloads max")
+    assert not cfg["flyr"]["enabled"] and cfg["flyr"]["max_reloads"] == 2
+    assert pe.flyr_due(cfg, "2026-12-21") is False
+    ok("retired 2026-12-20: disabled in defaults (2 reloads max kept for history)")
 
     def pair(strat, ts, r1=None, r2=None):
         return [{"strategy": strat, "signal_ts": ts, "side": s,
@@ -601,7 +602,10 @@ def test_meic2():
     assert pe.ISOLATED_STRATS == fam
     for s in fam:
         m = cfg[s.lower()]
-        assert m["enabled"] and m["own_budget"] == 5000 and m["contracts"] == 1, s
+        assert m["own_budget"] == 5000 and m["contracts"] == 1, s
+    # owner 12A, 2026-12-20: MIIS stays; the other four are retired
+    assert cfg["miis"]["enabled"]
+    assert not any(cfg[s]["enabled"] for s in ("miie", "miif", "miiw", "miil"))
     meic = cfg["meic"]
     # each lane changes exactly ONE thing vs MEIC
     assert cfg["miis"]["stop_mult"] == 1.5 and cfg["miis"]["slots"] == meic["slots"]

@@ -203,25 +203,29 @@ DEFAULTS = {
         "stop_mult": 1.5, "take_profit_short": 0.05, "contracts": 1,
     },
     "miie": {
-        "enabled": True, "own_budget": 5000,
+        "enabled": False,  # RETIRED 2026-12-20 by owner (12A); see RETIRED.md
+        "own_budget": 5000,
         "slots": ["11:00", "11:30", "12:00", "12:30", "13:00", "13:30"],
         "side_credit": 1.50, "min_side_credit": 1.25, "wing_width": 30,
         "take_profit_short": 0.05, "contracts": 1,
     },
     "miif": {
-        "enabled": True, "own_budget": 5000,
+        "enabled": False,  # RETIRED 2026-12-20 by owner (12A); see RETIRED.md
+        "own_budget": 5000,
         "slots": ["12:00", "12:30", "13:00", "13:30", "14:00", "14:30"],
         "side_credit": 1.00, "min_side_credit": 0.80, "wing_width": 30,
         "take_profit_short": 0.05, "contracts": 1,
     },
     "miiw": {
-        "enabled": True, "own_budget": 5000,
+        "enabled": False,  # RETIRED 2026-12-20 by owner (12A); see RETIRED.md
+        "own_budget": 5000,
         "slots": ["12:00", "12:30", "13:00", "13:30", "14:00", "14:30"],
         "side_credit": 1.50, "min_side_credit": 1.25, "wing_width": 50,
         "take_profit_short": 0.05, "contracts": 1,
     },
     "miil": {
-        "enabled": True, "own_budget": 5000, "same_side_lockout": True,
+        "enabled": False,  # RETIRED 2026-12-20 by owner (12A); see RETIRED.md
+        "own_budget": 5000, "same_side_lockout": True,
         "slots": ["12:00", "12:30", "13:00", "13:30", "14:00", "14:30"],
         "side_credit": 1.50, "min_side_credit": 1.25, "wing_width": 30,
         "take_profit_short": 0.05, "contracts": 1,
@@ -250,7 +254,8 @@ DEFAULTS = {
     # max_reloads per day, never past reload_until. FLY itself is untouched,
     # so the journal isolates exactly the reload's incremental edge.
     "flyr": {
-        "enabled": True, "wing_width": 40,
+        "enabled": False,  # RETIRED 2026-12-20 by owner (12A); see RETIRED.md
+        "wing_width": 40,
         "tp_frac": 0.25, "sl_frac": 0.25, "contracts": 1,
         "max_reloads": 2, "reload_until": "14:45",
     },
