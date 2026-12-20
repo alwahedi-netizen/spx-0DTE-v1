@@ -6,6 +6,15 @@ that look worth testing, score them, backtest the best, and email Tariq
 **stocks/ETFs, bonds, FX, futures/commodities, crypto** — and, since the
 2026-11-11 league, **options** as its own team (studies on our own journal).
 
+## ENDED 2026-12-20 — the weekly league is closed (owner: "Need change of plan", 9A)
+
+Six rounds (14 Nov – 19 Dec) produced no promoted strategy. From 21 Dec the
+owner's research runs to a private plan: history-first testing, a combined
+book of small edges judged as one portfolio, and stage gates (history test →
+short paper confirmation → small real money). The ledger (ideas.csv,
+learnings.csv, KNOWLEDGE.md) and the harness stay in use. The LEAGUE section
+below is kept as a record.
+
 ## LEAGUE — WEEKLY, since 2026-11-14 (owner 2026-11-11: "do a reset and a league same time and move it to weekly instead of daily")
 
 **This section overrides everything below it where they disagree.** The
