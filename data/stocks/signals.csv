@@ -206,3 +206,6 @@ ts,date,slot,strategy,action,symbol,side,rank,expl_rank,r3d,r21,rsi2,sma50,sma20
 2026-12-22T09:45:00-05:00,2026-12-22,09:45,KDJA,DONE,,,,,,,,,,,,,,,,,,NOSIGNAL,"0 candidates, 0 buys, 0 adds"
 2026-12-22T09:45:00-05:00,2026-12-22,09:45,ST,BUY,SPY,LONG,1,48.1,5.08,2.18,93.86,741.06,736.18,13.37,731.48,727.89,687.78,,10,401.10,2026-12-22-ST-SPY,,
 2026-12-22T09:45:00-05:00,2026-12-22,09:45,ST,DONE,,,,,,,,,,,,,,,,,,,"1 candidates, 1 buys, 0 adds"
+2026-12-23T09:45:00-05:00,2026-12-23,09:45,ICHI,DONE,,,,,,,,,,,,,,,,,,NOSIGNAL,"0 candidates, 0 buys, 0 adds"
+2026-12-23T09:45:00-05:00,2026-12-23,09:45,KDJA,DONE,,,,,,,,,,,,,,,,,,NOSIGNAL,"0 candidates, 0 buys, 0 adds"
+2026-12-23T09:45:00-05:00,2026-12-23,09:45,ST,DONE,,,,,,,,,,,,,,,,,,NOSIGNAL,"0 candidates, 0 buys, 0 adds"
