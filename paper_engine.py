@@ -197,7 +197,8 @@ DEFAULTS = {
     #          stopped, no new spreads on that side for the rest of the day
     #          (journal: post-stop same-side entries -$9,107 over 166 sides)
     "miis": {
-        "enabled": True, "own_budget": 5000,
+        "enabled": False,  # RETIRED 2026-12-30 by owner (46A); see RETIRED.md
+        "own_budget": 5000,
         "slots": ["12:00", "12:30", "13:00", "13:30", "14:00", "14:30"],
         "side_credit": 1.50, "min_side_credit": 1.25, "wing_width": 30,
         "stop_mult": 1.5, "take_profit_short": 0.05, "contracts": 1,

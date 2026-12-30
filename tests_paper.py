@@ -603,9 +603,8 @@ def test_meic2():
     for s in fam:
         m = cfg[s.lower()]
         assert m["own_budget"] == 5000 and m["contracts"] == 1, s
-    # owner 12A, 2026-12-20: MIIS stays; the other four are retired
-    assert cfg["miis"]["enabled"]
-    assert not any(cfg[s]["enabled"] for s in ("miie", "miif", "miiw", "miil"))
+    # owner 12A, 2026-12-20: four retired; owner 46A, 2026-12-30: MIIS retired too
+    assert not any(cfg[s]["enabled"] for s in ("miis", "miie", "miif", "miiw", "miil"))
     meic = cfg["meic"]
     # each lane changes exactly ONE thing vs MEIC
     assert cfg["miis"]["stop_mult"] == 1.5 and cfg["miis"]["slots"] == meic["slots"]

@@ -9,6 +9,20 @@ trade history of every retired strategy remains in `data/paper/*.csv`
 
 ---
 
+## MIIS — MEIC with a looser stop (1.5x the condor's credit)
+- **Live in lab:** 2026-11-12 → 2026-12-29 (retired by owner decision 46A, 30 Dec 2026).
+  Dry-run rehearsal on the account ending 910 from 2026-12-03 (dry run only, no real orders).
+- **Final record:** 31 sessions / 354 sides, **+$526.50**, PF 1.04, winning days 48%,
+  max drawdown −$7,108 (paper). In the 15-session head-to-head against MEIC (from 7 Dec)
+  it lost **−$5,183.50** against MEIC's **−$2,672.50** — **$2,511 worse**, ahead on only 6 of 15 days.
+- **Why it died:** the looser stop let losing sides run further; on bad days it lost much more
+  than MEIC and the extra survivors on good days did not pay for it. The rehearsal's own
+  −$1,000 daily stop fired on 28 and 29 Dec, closing everything early.
+- **Lesson recorded:** widening the stop on a condor ladder trades many small stop-outs for
+  fewer, larger losses with no net gain. Don't re-propose a looser-stop MEIC without new evidence.
+
+---
+
 ## PBW — put broken-wing butterfly (10:15, held to settlement)
 - **Live in lab:** 2026-10-14 → 2026-11-06 (retired by owner instruction 2026-11-07)
 - **Final record:** 16 sessions / 32 sides, **−$4,616**, PF 0.69,
