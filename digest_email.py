@@ -150,6 +150,7 @@ def render(d):
         inner += f'<p style="margin:0 0 12px;font-size:15px;color:{INK}">None tonight.</p>'
     row = f'<div style="font-size:14px;line-height:1.5;color:{INK};margin-top:4px">'
     for n, x in enumerate(dec, 1):
+        n = x.get("num") or n   # optional: the decision's number in the chat (so 46A matches)
         opts = x.get("options") or []
         tick = " \u2705"
         otext = " / ".join(f'{_t(o["code"])}{tick if o.get("rec") else ""} {_t(o["text"])}' for o in opts)
