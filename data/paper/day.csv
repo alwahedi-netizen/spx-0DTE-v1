@@ -88,3 +88,4 @@ date,status,vix,vix_chg_5d,prior_close,atr20,gex_sign,risk_budget,notes
 2026-12-29,OK,15.72,-1.67,7418.97,100.75,positive,5000.00,
 2026-12-30,OK,15.59,-1.41,7393.40,99.23,negative,5000.00,
 2026-12-31,OK,17.68,0.33,7331.44,102.00,negative,5000.00,
+2027-01-01,OK,17.69,2.01,7265.61,103.86,negative,5000.00,
